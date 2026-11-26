@@ -14,9 +14,14 @@ if(isset($_SESSION['error'])){
         直ちに対応してください。
         問題が発生したファイル: {$_SESSION['caller']}
         EOT;
-
-    sendGmail($devemail, $subject, $body);
-    unset($_SESSION['error']);
+    try{
+        sendGmail($devemail, $subject, $body);
+        unset($_SESSION['error']);  
+    } catch (\Throwable $e) {
+        error_log('Gmail送信失敗: ' . $e->getMessage());
+    }
+    
+    
 }else{
     $referer = $_SERVER['HTTP_REFERER'] ?? 'timeline.php';
     header('Location:'.$referer);
@@ -151,6 +156,7 @@ if(isset($_SESSION['error'])){
                 ただいまお客様がアクセスされたページの処理中に、サーバー内でのエラーが発生いたしました。<br>
                 ただいま原因特定と復旧作業を行っております。時間を空けてもう一度アクセスをお願いします。ご迷惑をおかけして申し訳ございません。
             </p>
+            <?= $_SESSION['caller']; ?>
         </div>
     </main>
 

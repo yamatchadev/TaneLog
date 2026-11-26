@@ -16,5 +16,5 @@ ErrorDocument 404 /404.php
 </IfModule>
 
 RewriteEngine Off
-RewriteCond %{REQUEST_URI} !^/index.html$
-RewriteRule ^(.*)$ /index.html [R=302,L]
+RewriteCond %{REQUEST_URI} !^/maintenance.html$
+RewriteRule ^(.*)$ /maintenance.html [R=302,L]
