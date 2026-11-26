@@ -798,3 +798,21 @@
 [2026-11-20 22:44:59] 取得した購読数: 0
 [2026-11-20 22:44:59] 通知送信処理が正常に完了しました
 [2026-11-21 13:38:01] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：PHPのバージョンを8.5.13に変更しました","url":"\/detail.php?contentid=671169167826750"}
+[2026-11-26 07:58:51] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（広報）さんが新しい投稿をしました：#viral","url":"\/detail.php?contentid=031898312678659"}
+[2026-11-26 07:58:51] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-11-26 07:58:51] 取得した購読数: 2
+[2026-11-26 07:58:52] 送信失敗: https://fcm.googleapis.com/fcm/send/dEAPFIIWnVM:APA91bGE-2MX_1FAYc_e05yMsvguwqCpPj0LeGHs99o3NoO5I0IZFGtVRUG-DC2bQCbo0cfQeb9ro_I5YcztSRj2cLD2IVVetQMcBPk_Zv3FLoqiZRk4e3D50MyDJtv7nP79agkU7zsQ 理由: cURL error 60: SSL certificate OpenSSL verify result: unable to get local issuer certificate (20) (see https://curl.se/libcurl/c/libcurl-errors.html) for https://fcm.googleapis.com/fcm/send/dEAPFIIWnVM:APA91bGE-2MX_1FAYc_e05yMsvguwqCpPj0LeGHs99o3NoO5I0IZFGtVRUG-DC2bQCbo0cfQeb9ro_I5YcztSRj2cLD2IVVetQMcBPk_Zv3FLoqiZRk4e3D50MyDJtv7nP79agkU7zsQ
+[2026-11-26 07:58:52] 送信失敗: https://fcm.googleapis.com/fcm/send/c6X4ak98DZA:APA91bELD7zfq2Y2xw0-YbMzexSuahshqIxU_swZ-jvUatcXS4v1ygfI-QxS7PkN5V5ZJWm0McZtqNwCspINJ3MMwj0MGAd0bukvRv1ARg1k5qlXOxRWbbP_kwXSZGW3Gvwxv1WB3_EM 理由: cURL error 60: SSL certificate OpenSSL verify result: unable to get local issuer certificate (20) (see https://curl.se/libcurl/c/libcurl-errors.html) for https://fcm.googleapis.com/fcm/send/c6X4ak98DZA:APA91bELD7zfq2Y2xw0-YbMzexSuahshqIxU_swZ-jvUatcXS4v1ygfI-QxS7PkN5V5ZJWm0McZtqNwCspINJ3MMwj0MGAd0bukvRv1ARg1k5qlXOxRWbbP_kwXSZGW3Gvwxv1WB3_EM
+[2026-11-26 07:58:52] 通知送信処理が正常に完了しました
+[2026-11-26 08:02:50] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（広報）さんが新しい投稿をしました：#viral #popbldg https:\/\/www.ch…","url":"\/detail.php?contentid=476245795189074"}
+[2026-11-26 08:02:50] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-11-26 08:02:50] 取得した購読数: 0
+[2026-11-26 08:02:50] 通知送信処理が正常に完了しました
+[2026-11-26 08:07:16] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（広報）さんが新しい投稿をしました：#viral #popbldg https:\/\/www.ch…","url":"\/detail.php?contentid=244444818419649"}
+[2026-11-26 08:07:16] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-11-26 08:07:16] 取得した購読数: 0
+[2026-11-26 08:07:16] 通知送信処理が正常に完了しました
+[2026-11-26 08:16:23] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（広報）さんが新しい投稿をしました：#viral #popbldg https:\/\/www.ch…","url":"\/detail.php?contentid=415630211732785"}
+[2026-11-26 08:16:23] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-11-26 08:16:23] 取得した購読数: 0
+[2026-11-26 08:16:23] 通知送信処理が正常に完了しました
