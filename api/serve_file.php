@@ -3,11 +3,11 @@ require_once '../db.php';
 require_once '../api/logincheck.php';
 
 $dir = 'E:/learnphp_uploads/attachments/';
-$path_notfound = 'E:/learnphp_uploads/imgs/notfound.jpg';
 
-function notfound($file){
+
+function notfound(){
     header('Content-Type: image/jpeg');
-    readfile($file);
+    readfile('E:/learnphp_uploads/imgs/notfound.jpg');
     exit;
 }
 session_write_close();
@@ -29,9 +29,9 @@ if($att){
         header('Content-Length: ' . $size);
         readfile($path);        
     }else{
-        notfound($path_notfound);  
+        notfound();  
     }
 }else{
-    notfound($path_notfound);
+    notfound();
 }
 ?>

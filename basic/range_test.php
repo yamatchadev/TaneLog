@@ -10,11 +10,32 @@ header('Content-Type: text/plain; charset=utf-8');
  */
 function parse_range(string $header, int $size): ?array
 {
-    // TODO: ここを実装する
-    
-    return null;
-}
+    // 形式チェック: bytes=数字?-数字?
+    if (!preg_match('/^bytes=(\d*)-(\d*)$/', $header, $m)) {
+        return null;
+    }
+    // 'bytes=-' のように両方空は不正
+    if ($m[1] === '' && $m[2] === '') {
+        return null;
+    }
 
+    if ($m[1] === '') {
+        // bytes=-200 → 末尾から200バイト
+        $start = max(0, $size - (int)$m[2]);
+        $end   = $size - 1;
+    } else {
+        // bytes=500-999 / bytes=500-
+        $start = (int)$m[1];
+        $end   = ($m[2] === '') ? $size - 1 : min((int)$m[2], $size - 1);
+    }
+
+    // 範囲として成立しない場合
+    if ($start >= $size || $start > $end) {
+        return null;
+    }
+
+    return [$start, $end];
+}
 // ---------------------------------------------------------------
 // テストケース: [説明, ヘッダー, ファイルサイズ, 期待する結果]
 // ---------------------------------------------------------------
