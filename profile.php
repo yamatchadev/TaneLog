@@ -310,7 +310,7 @@ if (isset($_GET['username'])) {
                                         </audio>
                                     <?php else: ?>
                                         <div class="attachment-item front-link" data-att-id="<?= $att['id'] ?>">
-                                            <a href="download_page.php?id=<?= $att['id'] ?>"
+                                            <a href="download.php?id=<?= $att['id'] ?>"
                                                 class="attachment-link"
                                                 target="_blank">
                                                 📁 <?= htmlspecialchars($att['original_name']) ?>
@@ -326,7 +326,7 @@ if (isset($_GET['username'])) {
                                             </button>
 
                                             <div class="attachment-menu" hidden>
-                                                <a href="download_page.php?id=<?= $att['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
+                                                <a href="download.php?id=<?= $att['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
                                                 <button type="button" class="attachment-menu-item attachment-report-btn" data-att-id="<?= $att['id'] ?>">通報</button>
                                             </div>
                                         </div>

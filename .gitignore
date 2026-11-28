@@ -8,3 +8,4 @@ callback.php
 token.json
 /api/notify_cli.log
 /learnphp/
+r2_config.php

@@ -354,7 +354,7 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
 
 <?php else: ?>
     <div class="attachment-item front-link" data-att-id="<?= $att['id'] ?>">
-        <a href="download_page.php?id=<?= $att['id'] ?>"
+        <a href="download.php?id=<?= $att['id'] ?>"
            class="attachment-link"
            target="_blank">
             📁 <?= htmlspecialchars($att['original_name']) ?>
@@ -370,7 +370,7 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
         </button>
 
         <div class="attachment-menu" hidden>
-            <a href="download_page.php?id=<?= $att['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
+            <a href="download.php?id=<?= $att['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
             <button type="button" class="attachment-menu-item attachment-report-btn" data-att-id="<?= $att['id'] ?>">通報</button>
         </div>
     </div>
@@ -453,7 +453,7 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
                                     </audio>
                                 <?php else: ?>
                                     <div class="attachment-item front-link" data-att-id="<?= $ratt['id'] ?>">
-                                        <a href="download_page.php?id=<?= $ratt['id'] ?>" class="attachment-link" target="_blank">📁 <?= htmlspecialchars($ratt['original_name']) ?></a>
+                                        <a href="download.php?id=<?= $ratt['id'] ?>" class="attachment-link" target="_blank">📁 <?= htmlspecialchars($ratt['original_name']) ?></a>
                                         <span class="attachment-size">(<?= number_format($ratt['file_size'] / 1024 / 1024, 1) ?>MB)</span>
 
                                         <button type="button" class="attachment-menu-btn" aria-label="その他の操作" aria-haspopup="true" aria-expanded="false">
@@ -465,7 +465,7 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
                                         </button>
 
                                         <div class="attachment-menu" hidden>
-                                            <a href="download_page.php?id=<?= $ratt['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
+                                            <a href="download.php?id=<?= $ratt['id'] ?>" class="attachment-menu-item" target="_blank">ダウンロード</a>
                                             <button type="button" class="attachment-menu-item attachment-report-btn" data-att-id="<?= $ratt['id'] ?>">通報</button>
                                         </div>
                                     </div>

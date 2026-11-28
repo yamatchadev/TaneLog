@@ -2,7 +2,8 @@
     "require": {
         "google/apiclient": "^2.19",
         "minishlink/web-push": "^11.0",
-        "ezyang/htmlpurifier": "^4.19"
+        "ezyang/htmlpurifier": "^4.19",
+        "aws/aws-sdk-php": "^3.408"
     },
     "scripts": {
         "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
