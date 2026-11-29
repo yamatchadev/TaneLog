@@ -1,6 +1,6 @@
 <?php
 require_once 'db.php';
-
+session_write_close();
 $id          = filter_input(INPUT_GET, 'id',    FILTER_VALIDATE_INT);
 
 if (!$id) {
@@ -16,7 +16,21 @@ if (!$file) {
     http_response_code(404);
     exit('ファイルが見つかりません');
 }
-
+$disposition = "attachment; filename*=UTF-8''" . rawurlencode($file['original_name']);
+//r2かローカルか
+if($file['storage'] === 'r2'){
+    require_once __DIR__.'/r2_client.php';
+    //署名付きURLをつくる
+    $cmd = $s3->getCommand('GetObject', [
+        'Bucket' => $cfg['bucket'],
+        'Key'    => $file['stored_name'],
+        'ResponseContentDisposition' => $disposition,
+        ]);
+    $request = $s3->createPresignedRequest($cmd, '+1 hour');
+    $url = (string) $request->getUri();
+    header('Location: '.$url);
+    exit;    
+}
 $path = 'E:/learnphp_uploads/attachments/' . $file['stored_name'];
 
 if (!file_exists($path)) {
@@ -32,10 +46,10 @@ $real_mime = $finfo->file($path);
 while (ob_get_level()) { ob_end_clean(); };
 ini_set('zlib.output_compression', 'Off');
 set_time_limit(0);
-session_write_close();
+
 
 header('Content-Type: ' . $real_mime);
-header("Content-Disposition: attachment; filename*=UTF-8''" . rawurlencode($file['original_name']));
+header("Content-Disposition:". $disposition);
 header('Content-Length:' . $file_size);
 header('X-Content-Type-Options: nosniff');
 

@@ -1,7 +1,6 @@
 <?php
-require_once '../db.php';
-require_once '../api/logincheck.php';
-
+require_once __DIR__.'/../db.php';
+require_once __DIR__.'/../r2_client.php';
 $dir = 'E:/learnphp_uploads/attachments/';
 
 function notfound(){
@@ -9,7 +8,7 @@ function notfound(){
     readfile('E:/learnphp_uploads/imgs/notfound.jpg');
     exit;
 }
-session_write_close();
+
 
 function parse_range(string $header, int $size): ?array{
     
@@ -40,6 +39,8 @@ function parse_range(string $header, int $size): ?array{
     return [$start, $end];
 }
 
+session_write_close();
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id){
     http_response_code(400);
@@ -48,6 +49,19 @@ $stmt=$pdo->prepare("SELECT * FROM attachments WHERE id = ?");
 $stmt->execute([$id]);
 $att=$stmt->fetch();
 if($att){
+
+    //r2かローカルか
+    if($att['storage'] === 'r2'){
+        //署名付きURLをつくる
+        $cmd = $s3->getCommand('GetObject', [
+            'Bucket' => $cfg['bucket'],
+            'Key'    => $att['stored_name'],
+        ]);
+        $request = $s3->createPresignedRequest($cmd, '+1 hour');
+        $url = (string) $request->getUri();
+        header('Location: '.$url);
+        exit;
+    }
     $path = $dir.$att['stored_name'];
     
     if(file_exists($path)){        

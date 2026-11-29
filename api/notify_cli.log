@@ -816,3 +816,12 @@
 [2026-11-26 08:16:23] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
 [2026-11-26 08:16:23] 取得した購読数: 0
 [2026-11-26 08:16:23] 通知送信処理が正常に完了しました
+[2026-11-29 05:24:10] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：r2に移行する手スtp","url":"\/detail.php?contentid=752277242162203"}
+[2026-11-29 05:24:10] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-11-29 05:24:10] 取得した購読数: 1
+[2026-11-29 05:24:10] 送信失敗: https://fcm.googleapis.com/fcm/send/cpViTBL7VeA:APA91bFcr-AWQOEdxufeew7nFN7_iYMqw9USmUcU4g7iu6OFzVqp3E07gU0ejY7x_YIFoIZopl3n0veM8qegqlEQ9CYIaov-EAg8r7AcVoTKw2E_b2HG2UhipSpfU1bp2Nf7z8FjRQ-s 理由: Gone
+[2026-11-29 05:24:10] 通知送信処理が正常に完了しました
+[2026-11-29 05:24:58] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：ｒ２てすと\r\n ","url":"\/detail.php?contentid=675947397263503"}
+[2026-11-29 05:24:58] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-11-29 05:24:58] 取得した購読数: 0
+[2026-11-29 05:24:58] 通知送信処理が正常に完了しました
