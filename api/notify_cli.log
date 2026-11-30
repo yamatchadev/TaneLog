@@ -825,3 +825,7 @@
 [2026-11-29 05:24:58] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
 [2026-11-29 05:24:58] 取得した購読数: 0
 [2026-11-29 05:24:58] 通知送信処理が正常に完了しました
+[2026-11-29 08:20:45] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：仕様変更に伴い、ルールを変更しました。\r\n・アップロードでき…","url":"\/detail.php?contentid=292134075116852"}
+[2026-11-29 08:20:45] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-11-29 08:20:45] 取得した購読数: 0
+[2026-11-29 08:20:45] 通知送信処理が正常に完了しました

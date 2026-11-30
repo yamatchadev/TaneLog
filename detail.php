@@ -4,7 +4,8 @@ if(!isset($_GET['contentid'])){
     header('Location: timeline.php');
     exit;
 }
-require_once 'api/logincheck.php';
+//未ログインでもいけるように
+require_once 'api/header_logincheck.php';
 require_once 'db.php';
 $post = null;
 $deleteurl = "";

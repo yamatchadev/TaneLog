@@ -1,11 +1,12 @@
 <?php
 require_once __DIR__. '/db.php';
+require_once __DIR__. '/api/header_logincheck.php';
 $stmt = $pdo->prepare("SELECT created_at, header_title, id FROM articles ORDER BY created_at DESC LIMIT 1");
 $stmt->execute();
 $news = $stmt->fetch();
 $recentnewsdate = mb_substr($news['created_at'], 0, 10);
 $recentnews = $news['header_title'];
-$recentnewsurl = "article/content/".$news['id'].".php";
+$recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".php";
 
 ?>
 <style>
@@ -127,23 +128,25 @@ $recentnewsurl = "article/content/".$news['id'].".php";
                 <span>開発者記事</span>
             </a>
         </li>
-        <li>
-            <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/mypage.php">
-                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                </svg>
-                <span>マイページ</span>
-            </a>
-        </li>
-        <li>
-            <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/admin.php">
-                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2 4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6z"/>
-                </svg>
-                <span>管理者ページ</span>
-            </a>
-        </li>
+        <?php if($_SESSION['login']):?>
+            <li><?php var_dump($_SESSION['login']); ?>
+                <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/mypage.php">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>マイページ</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/admin.php">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6z"/>
+                    </svg>
+                    <span>管理者ページ</span>
+                </a>
+            </li>
+        <?php endif;?>
         <li>
             <a href="https://github.com/yamatchadev/TaneLog/">
                 <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
