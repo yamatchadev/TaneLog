@@ -5,7 +5,7 @@ if(session_status() === PHP_SESSION_NONE){
 $debug = "";
 require_once __DIR__.'/db.php';
 // すでにログイン済みだったらtimeline.phpに遷移
-if(isset($_SESSION['user_id'])) {
+if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
     if(isset($_SESSION['redirect_after_login'])){
         $stmt = $pdo->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
         $stmt->execute([$_SESSION['user_id']]);

@@ -5,7 +5,7 @@ if(!isset($_GET['contentid'])){
     exit;
 }
 //未ログインでもいけるように
-require_once 'api/header_logincheck.php';
+require_once 'api/header_logincheck.php'; // header.phpですでにrequireしてる
 require_once 'db.php';
 $post = null;
 $deleteurl = "";
@@ -14,7 +14,6 @@ $deleteclass = "hidden";
 $replies = [];
 $show_reply = false;
 $_SESSION['view_contentid'] = htmlspecialchars($_GET['contentid']);
-
 if (isset($_SESSION['deleted']) && $_SESSION['deleted'] === true){
     $url = "https://".$_SERVER['HTTP_HOST']."/timeline.php";
     header("Refresh: 3; URL={$url}");
@@ -22,6 +21,12 @@ if (isset($_SESSION['deleted']) && $_SESSION['deleted'] === true){
     $info = "投稿を削除しました。3秒後にタイムラインに戻ります。";
 }
 if(isset($_GET['reply']) && $_GET['reply'] === '1'){
+    if($_SESSION['user_id'] === 1){
+        $_SESSION['error'] = "この投稿に返信するには、<a href='index.php'>ログイン</a>してください。";
+        $url = 'detail.php?contentid='.$_GET['contentid'];
+        header("Location: $url");
+        exit;
+    }
     $url = 'detail.php?contentid='.$_GET['contentid'];
     $_SESSION['send_reply'] = true;
     header("Location: $url");
@@ -318,6 +323,9 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
             <?php if(isset($post_error)):?>
             <div class="error-msg"><?php echo $post_error;?></div>
             <?php endif;?>
+            <?php if(isset($_SESSION['error'])):?>
+                <div class="error-msg"><?= $_SESSION['error']; ?></div>
+            <?php unset($_SESSION['error']);endif;?>
 
             <div class="post-card" style="display:<?php if(isset($post_error)){echo "none;";}?>">
                 <div class="post-header">

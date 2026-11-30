@@ -91,6 +91,37 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
                 transition: background-color 0.3s;
             }
 
+.btn-gradient-3d-orange {
+  display: inline-block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #ffffff;
+  background-image: linear-gradient(45deg, #FFC107 0%, #ff8b5f 100%);
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.29);
+  border-bottom: solid 3px #c58668;
+}
+
+.btn-gradient-3d-orange:active {
+  transform: translateY(4px);
+  box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.2);
+  border-bottom: none;
+}
+.btn-flat-border {
+  display: inline-block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  color: #67c5ff;
+  border: solid 2px #67c5ff;
+  border-radius: 3px;
+  transition: .4s;
+}
+
+.btn-flat-border:hover,
+.btn-flat-border:focus-visible {
+  background: #67c5ff;
+  color: white;
+}
 </style>
 <script src="js/sidemenu.js"></script>
         <header>
@@ -103,6 +134,10 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
                     <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>"><img src="img/tanelog.png" alt="TaneLog" id="headerLogo"></a>
                 </div>
                 <div class="header-actions">
+                    <?php if($_SESSION['login'] === 0):?>
+                        <a href="/index.php" class="btn-flat-border">ログイン</a>
+                        <a href="/send_email.php" class="btn-gradient-3d-orange">新規登録</a>
+                    <?php endif;?>
                     <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="テーマ切り替え">🌙</button>
                     
                     <button class="menu-btn" id="menuBtn">
@@ -129,7 +164,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
             </a>
         </li>
         <?php if($_SESSION['login']):?>
-            <li><?php var_dump($_SESSION['login']); ?>
+            <li>
                 <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/mypage.php">
                     <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"/>
@@ -155,6 +190,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
                 <span>GitHub</span>
             </a>
         </li>
+        <?php if($_SESSION['login']):?>
         <li>
             <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/logout.php">
                 <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -165,5 +201,17 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
                 <span>ログアウト</span>
             </a>
         </li>
+        <?php else: ?>
+            <li>
+                <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/index.php">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>ログイン・新規登録</span>
+                </a>
+            </li>
+        <?php endif;?>
     </ul>
 </nav>

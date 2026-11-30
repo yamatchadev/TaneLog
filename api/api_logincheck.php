@@ -1,9 +1,10 @@
 <?php
+// ゲストは認めない
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
     if (!isset($_COOKIE['remember_token'])) {
         http_response_code(401);
         echo json_encode(['error' => 'Unauthorized']);

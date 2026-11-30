@@ -1,4 +1,5 @@
 <?php
+// ゲスト認める
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -7,7 +8,6 @@ if (!isset($_SESSION['user_id'])) {
     if (!isset($_COOKIE['remember_token'])) {
         $_SESSION['login'] = 0;
         $_SESSION['user_id'] = 1;
-        exit;
     }else{
         require_once 'db.php';
         $token = hash('sha256', $_COOKIE['remember_token']);
@@ -18,11 +18,14 @@ if (!isset($_SESSION['user_id'])) {
         if (!$user) {
             $_SESSION['login'] = 0;
             $_SESSION['user_id'] = 1;
-            exit;
+        }else{
+            $_SESSION['user_id'] = $user['id'];            
         }
-
-        $_SESSION['user_id'] = $user['id'];
-        }
+    }
+}elseif($_SESSION['user_id'] === 1){
+    $_SESSION['login'] = 0;
+}else{
+    $_SESSION['login'] = 1;
 }
-$_SESSION['login'] = 1;
+
 ?>

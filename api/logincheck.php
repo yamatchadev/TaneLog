@@ -1,10 +1,10 @@
 <?php
-
+// ゲストは認めない
 if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
 
-if(!isset($_SESSION['user_id'])) {
+if(!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
     if(!isset($_COOKIE['remember_token'])){ //remember_tokenがないとき
         $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'];
         header('Location: /login.php');

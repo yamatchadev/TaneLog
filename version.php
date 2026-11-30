@@ -47,7 +47,7 @@ $user = $stmt->fetch();
             <p>アクセス時刻: <?= date('Y-m-d H:i:s'); ?> (UTC)</p>
             <p>ドメイン: <?= $_SERVER['HTTP_HOST']; ?></p>
             <p>あなたのアドレス: <?= $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR']; ?></p>
-            <p>サイトバージョン: V26.10.11.1</p>
+            <p>サイトバージョン: V26.11.30.1</p>
             <a href="<?php if(isset($_SERVER['HTTP_REFERER'])){if($_SERVER['HTTP_REFERER'] !== "https://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI']){echo $_SERVER['HTTP_REFERER'] ?? 'timeline.php';}else{echo 'timeline.php';}}?>" class="back-link">← 戻る</a>      
         </div>            
     </div>

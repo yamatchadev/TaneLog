@@ -119,21 +119,7 @@ if(isset($_POST['email'])){
                 outline: none;
                 border-color: var(--primary-color);
             }
-            button {
-                width: 100%;
-                background-color: var(--primary-color);
-                color: white;
-                border: none;
-                padding: 12px;
-                border-radius: 6px;
-                font-size: 16px;
-                font-weight: bold;
-                cursor: pointer;
-                margin-top: 10px;
-            }
-            button:hover {
-                background-color: var(--primary-dark);
-            }
+
             .error-msg {
                 background-color: #fff5f5;
                 color: #c53030;
@@ -163,6 +149,45 @@ if(isset($_POST['email'])){
                 text-decoration: none;
                 font-weight: bold;
             }
+            button {
+                width: 100%;
+                background-color: var(--primary-color);
+                color: white;
+                border: none;
+                padding: 12px;
+                border-radius: 6px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 46px;
+            }
+            button:disabled {
+                background-color: #b8c4b5;
+                cursor: not-allowed;
+            }
+            button:hover:not(:disabled) {
+                background-color: var(--primary-dark);
+            }
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.loading {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0.25rem solid rgba(255, 255, 255, 0.2);
+  border-top-color: rgb(255, 255, 255);
+  animation: spin 1s infinite linear;
+}
         </style>
     </head>
     <body>
@@ -181,10 +206,26 @@ if(isset($_POST['email'])){
                     <label>メールアドレス</label>
                     <input type="email" name="email" placeholder="example@email.com" required value="<?php if(isset($email)){echo $email;}?>">
                 </div>
-                <button type="submit">送信</button>
+                <button type="submit" disabled>次へ</button>
             </form>
             <p class="link-p">すでにアカウントをお持ちですか？ <a href="login.php">ログイン</a></p>
         </div>
     </body>
+<script>
+    let button = document.querySelector("button");
+    let emailInput = document.querySelector("input[name='email']");
 
+    function updateButton() {
+        button.disabled = emailInput.value.trim() === "";
+    }
+
+    emailInput.addEventListener("input", updateButton);
+    updateButton(); // 最初に1回実行しておく
+    button.addEventListener("click", () => {
+        button.innerHTML = `<div class="loading"></div>`;
+        setTimeout(() => {
+            button.innerText = "再度お試しください"
+        }, 5000);
+    });  
+</script>
 </html>
