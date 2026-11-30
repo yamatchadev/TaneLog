@@ -10,7 +10,11 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
 
 ?>
 <style>
-    
+            .header-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
             /* サイドメニュー */
             .side-menu {
                 position: fixed;
@@ -92,6 +96,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
             }
 
 .btn-gradient-3d-orange {
+    white-space: nowrap;
   display: inline-block;
   padding: 0.5em 1em;
   text-decoration: none;
@@ -108,6 +113,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
   border-bottom: none;
 }
 .btn-flat-border {
+    white-space: nowrap;
   display: inline-block;
   padding: 0.5em 1em;
   text-decoration: none;
@@ -121,6 +127,11 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
 .btn-flat-border:focus-visible {
   background: #67c5ff;
   color: white;
+}
+@media (max-width: 480px) {
+  .register-btn {
+    display: none;
+  }
 }
 </style>
 <script src="js/sidemenu.js"></script>
@@ -136,7 +147,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
                 <div class="header-actions">
                     <?php if($_SESSION['login'] === 0):?>
                         <a href="/index.php" class="btn-flat-border">ログイン</a>
-                        <a href="/send_email.php" class="btn-gradient-3d-orange">新規登録</a>
+                        <a href="/send_email.php" class="btn-gradient-3d-orange register-btn">新規登録</a>
                     <?php endif;?>
                     <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="テーマ切り替え">🌙</button>
                     
