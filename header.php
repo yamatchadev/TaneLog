@@ -9,6 +9,7 @@ $recentnews = $news['header_title'];
 $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'].".php";
 
 ?>
+<link rel="stylesheet" href="../../css/style.css">
 <style>
             .header-actions {
                 display: flex;
