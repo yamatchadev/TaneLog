@@ -6,7 +6,7 @@ $stmt->execute();
 $news = $stmt->fetch();
 $recentnewsdate = mb_substr($news['created_at'], 0, 10);
 $recentnews = $news['header_title'];
-$recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".php";
+$recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'].".php";
 
 ?>
 <style>

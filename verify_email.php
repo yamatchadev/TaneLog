@@ -144,7 +144,7 @@ if(isset($_SESSION['token'])){
             .info-msg {
                 background-color: #f6fff4;
                 color: #1bac2a;
-                border: 1px solid #d7fedd;
+                border: 1px solid #26d240;
                 padding: 10px;
                 border-radius: 6px;
                 margin-bottom: 15px;
