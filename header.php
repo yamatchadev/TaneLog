@@ -134,7 +134,7 @@ $recentnewsurl = "https://tanelog.yamatcha.net/article/content/".$news['id'].".p
   }
 }
 </style>
-<script src="js/sidemenu.js"></script>
+<script src="https://<?= $_SERVER['HTTP_HOST']?>/js/sidemenu.js"></script>
         <header>
             <div id="header-top">
                 <h1><?= $recentnewsdate; ?> <?= $recentnews; ?><a href="<?= $recentnewsurl ?>">詳細</a></h1>

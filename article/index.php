@@ -188,7 +188,7 @@ $tag_list = array_values(array_unique($tag_list));
   </div><!-- /.index-layout -->
 
   <footer class="site-footer">
-    <p>&copy; 2025 LearnPHP</p>
+    <p>&copy; 2026 TaneLog</p>
   </footer>
 
   <!-- ════ timeline.php と同一のテーマ切り替えJS ════ -->
