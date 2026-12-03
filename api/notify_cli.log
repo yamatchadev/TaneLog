@@ -919,3 +919,8 @@
 [2026-12-02 12:24:38] 送信成功: https://fcm.googleapis.com/fcm/send/e0i0Xtx4kWU:APA91bFPmuQHkXupJ4aGFs2EA4kOQrzMqDME_RpP49yCJlbDC4vF6bq1pSqtfRczYbh5yBwf1vJ3gJf0MckRpgygl5tOZPk4oeSXMWIPzF7nbsjGeFbS0bglolk9TndjCoh1wUuInVF4
 [2026-12-02 12:24:38] 送信成功: https://fcm.googleapis.com/fcm/send/eE5zeCsAKXM:APA91bGbA12kPahSdCz-2jP6o6eAswJMZBTurzKAy8x1cPMwlo6PHVhL81ZGUjLPr7qFgyE_4XzlophBJpg_bABE4nhThHUn1jyYGfgx-XJHO9Zz-obY8EK3wfsVnKRV6pIoIJgSeVp-
 [2026-12-02 12:24:38] 通知送信処理が正常に完了しました
+[2026-12-03 08:00:08] エラー: 引数が渡されていません
+[2026-12-03 13:57:37] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：公共　二期期末　授業プリント白紙","url":"\/detail.php?contentid=921292165704520"}
+[2026-12-03 13:57:37] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-03 13:57:37] 取得した購読数: 0
+[2026-12-03 13:57:37] 通知送信処理が正常に完了しました

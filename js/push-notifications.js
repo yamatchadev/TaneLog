@@ -30,6 +30,7 @@ async function subscribeToPush() {
   });
 
   console.log('通知登録完了');
+  alert("通知登録が完了しました。新しい投稿・フォロー・返信・いいね・DMの通知が届きます。");
 }
 
 // 例：設定画面などのボタンから呼び出す

@@ -184,7 +184,7 @@ require_once 'api/logincheck.php';
     <div class="settings-panel" id="tab-notifications">
         <div class="settings-card">
             <p class="settings-card-title">プッシュ通知</p>
-            <p class="settings-card-desc">通知を有効にすると、新着投稿やお知らせをすぐに受け取れます。</p>
+            <p class="settings-card-desc">通知を有効にすると、新しい投稿・フォロー・返信・いいね・DMの通知が届きます。</p>
             <button id="enable-push-btn" class="settings-btn">通知を有効にする</button>
         </div>
     </div>
