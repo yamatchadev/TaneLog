@@ -35,7 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 "INSERT INTO users (nickname, username, email, password) VALUES (?, ?, ?, ?)"
             );
             $stmt->execute([$nickname, $username, $email, $hash]);
-            header('Location: login.php');
+            $user_id = $pdo->query("SELECT LAST_INSERT_ID() AS user_id;");
+            $user_id = $user_id->fetch();
+            $_SESSION['user_id'] = (int)$user_id['user_id'];
+
+            header('Location: welcome.php');
             exit;            
         }else{
             $error = "既に登録されているメールアドレスです。";
