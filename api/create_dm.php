@@ -22,6 +22,8 @@ if(isset($_GET['talkuser_id'])){
         if(!$user_exist['is_exists']){
             exit("指定されたユーザーは存在しません。");
         }
+
+        $createdm = $pdo->prepare("INSERT INTO conversations () VALUE ()");
     }else{
         // 既存のDMに移動
     }

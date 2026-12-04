@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__.'/../api/logincheck.php';
+//ゲスト可能
+require_once __DIR__.'/../api/header_logincheck.php';
 require_once __DIR__.'/../db.php';
 require_once __DIR__.'/../api/newscheck.php';
 
