@@ -4,6 +4,7 @@ require_once __DIR__.'/logincheck.php';
 require_once __DIR__.'/../db.php';
 
 if(isset($_GET['talkuser_id'])){
+    $loginuser_id = filter_var($_SESSION['user_id'], FILTER_VALIDATE_INT);
     $talkuser_id = filter_var($_GET['talkuser_id'], FILTER_VALIDATE_INT);
     if($talkuser_id == false){
         exit("IDが無効です。");
@@ -22,9 +23,23 @@ if(isset($_GET['talkuser_id'])){
         if(!$user_exist['is_exists']){
             exit("指定されたユーザーは存在しません。");
         }
-
-        $createdm = $pdo->prepare("INSERT INTO conversations () VALUE ()");
+        $room_id = bin2hex(random_bytes(16));
+        $createdm = $pdo->prepare("INSERT INTO conversations (room_id) VALUE (?)");
+        $createdm ->execute([$room_id]);
+        $room_sql_id = $pdo->lastInsertId(); //conversation_id用
+        $joindm = $pdo->prepare("INSERT INTO conversation_members (user_id, conversation_id) VALUE (?, ?), (?, ?)");
+        $joindm ->execute([$loginuser_id, $room_sql_id, $talkuser_id, $room_sql_id]);
+        
+        $url = 'https://'.$_SERVER['HTTP_HOST'].'/talkroom.php?room_id='.$room_id;
+        header('Location: '.$url);
+        exit; 
     }else{
         // 既存のDMに移動
+        $room_id = $pdo->prepare("SELECT room_id FROM conversations WHERE id = ?");
+        $room_id ->execute([$conv_id]);
+        $room_id = $room_id->fetch();
+        $url = 'https://'.$_SERVER['HTTP_HOST'].'/talkroom.php?room_id='.$room_id;
+        header('Location: '.$url);
+        exit;
     }
 }
