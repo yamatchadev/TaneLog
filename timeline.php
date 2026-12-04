@@ -182,6 +182,7 @@ function linkifyContent($rawText) {
 </div>
 <?php require_once 'header.php';?>
 <main class="container">
+    
     <p>【スマートフォンユーザーの方へ】プッシュ通知のテストのため、通知オンにご協力お願いします。<br><a href="detail.php?contentid=335468665296368">購読方法</a></p>
     <?php $_SESSION['form_url'] = "timeline.php";?>
     <?php require_once 'postform.php';?>
