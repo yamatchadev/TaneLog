@@ -1027,3 +1027,15 @@
 [2026-12-06 05:09:38] 取得した購読数: 1
 [2026-12-06 05:09:39] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
 [2026-12-06 05:09:39] 通知送信処理が正常に完了しました
+[2026-12-06 05:19:29] 通知送信処理を開始: {"target_user_ids":[27,24],"title":"TaneLog","body":"TaneLog (人事)さんが新しい投稿をしました：Listening","url":"\/detail.php?contentid=779850269836434"}
+[2026-12-06 05:19:30] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-06 05:19:30] 取得した購読数: 3
+[2026-12-06 05:19:30] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 05:19:30] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 05:19:30] 送信失敗: https://fcm.googleapis.com/fcm/send/ddVt_jcSXGc:APA91bG93tLhbfTIeG9Z9RLXb-6-sV2CdzzAS7oNryIFaxhnCJfHGdKDlOJ2A7_r2pG0vfSe8gn_8iv9yem6dwk87emOAFjn5i8CTfl1KnPN-RjEszPlSV1lf3Esj62FnADMO2r0Zv5A 理由: Gone
+[2026-12-06 05:19:30] 通知送信処理が正常に完了しました
+[2026-12-06 05:23:57] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：https:\/\/notebook.google.com\/no…","url":"\/detail.php?contentid=532908778333531"}
+[2026-12-06 05:23:57] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-06 05:23:57] 取得した購読数: 1
+[2026-12-06 05:23:58] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 05:23:58] 通知送信処理が正常に完了しました

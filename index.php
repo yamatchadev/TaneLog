@@ -526,7 +526,7 @@ if($files !== false && count($files) > 0) {
                             </div>
                             <button type="submit">ログイン</button>
                         </form>
-                        <p class="link-p">または <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/send_email.php" id="to-register">新規登録</a></p>
+                        <p class="link-p">または <a href="" id="to-register">新規登録</a></p>
                     </div>
                     <!--ここから新規登録-->
                     <div class="panel <?php if(isset($register_error)){ echo 'active';}?>" id="register-panel">
@@ -545,7 +545,7 @@ if($files !== false && count($files) > 0) {
                             </div>
                             <button type="submit" class="register-btn" disabled>次へ</button>
                         </form>
-                        <p class="link-p">すでにアカウントをお持ちですか？ <a href="login.php" id="to-login">ログイン</a></p>
+                        <p class="link-p">すでにアカウントをお持ちですか？ <a href="" id="to-login">ログイン</a></p>
                     </div>                    
                 </div>
 
