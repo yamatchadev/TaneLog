@@ -559,18 +559,28 @@ if($files !== false && count($files) > 0) {
             <div class="feature-grid">
                 <div class="feature-card">
                     <div class="icon">投</div>
-                    <h3>学習ログを投稿</h3>
-                    <p>今日学んだ知識や気づきを、タイムラインに気軽に投稿できます。</p>
+                    <h3>自由な投稿デザイン</h3>
+                    <p>文字色・太字・斜体・下線・中央揃えなど、投稿のデザインを自由に変更でき、唯一無二の投稿が生まれます。</p>
                 </div>
                 <div class="feature-card">
                     <div class="icon">記</div>
                     <h3>記事を書いて残す</h3>
-                    <p>まとまった知識は記事として執筆し、あとから読み返せる形でストックできます。</p>
+                    <p>まとまった知識は記事として誰でも執筆でき、あとから読み返せる形でストックできます。ほかのユーザーからの意見も手に入ります。</p>
                 </div>
                 <div class="feature-card">
                     <div class="icon">交</div>
                     <h3>いいね・リプライで交流</h3>
                     <p>他の学習者の投稿にいいねやリプライを送り、励まし合いながら学べます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">美</div>
+                    <h3>添付ファイルは無圧縮・無劣化</h3>
+                    <p>投稿に添付した画像、動画、その他どんなファイルでも無圧縮・無劣化で、思い出が色褪せません。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">投</div>
+                    <h3>自由度の高い投稿デザイン</h3>
+                    <p>投稿に添付した画像、動画、その他どんなファイルでも無圧縮・無劣化で、思い出が色褪せません。</p>
                 </div>
             </div>
         </section>

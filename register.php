@@ -40,7 +40,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = (int)$user_id['user_id'];
 
             header('Location: welcome.php');
-            exit;            
+            require_once 'gmail.php';
+            $body = <<<EOT
+                TaneLog業務連絡
+                新規ユーザー情報
+                nickname: {$nickname}
+                username: {$username}
+                email: {$email}
+            EOT;
+            sendGmail('noteusforschool@gmail.com','【TaneLog】新しい仲間が増えました！',$body);
+            exit;
         }else{
             $error = "既に登録されているメールアドレスです。";
         }
