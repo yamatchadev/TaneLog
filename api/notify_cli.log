@@ -992,3 +992,38 @@
 [2026-12-04 13:34:18] 取得した購読数: 1
 [2026-12-04 13:34:18] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
 [2026-12-04 13:34:18] 通知送信処理が正常に完了しました
+[2026-12-05 07:44:00] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：i","url":"\/detail.php?contentid=372633845319121"}
+[2026-12-05 07:44:00] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-05 07:44:00] 取得した購読数: 1
+[2026-12-05 07:44:01] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-05 07:44:01] 通知送信処理が正常に完了しました
+[2026-12-05 09:04:04] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：ヨドヤハカメバシヨドヤ","url":"\/detail.php?contentid=588240072177219"}
+[2026-12-05 09:04:04] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-05 09:04:04] 取得した購読数: 1
+[2026-12-05 09:04:05] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-05 09:04:05] 通知送信処理が正常に完了しました
+[2026-12-05 11:51:56] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：https:\/\/www.y-history.net\/appe…","url":"\/detail.php?contentid=065917160546941"}
+[2026-12-05 11:51:56] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-05 11:51:56] 取得した購読数: 1
+[2026-12-05 11:51:56] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-05 11:51:56] 通知送信処理が正常に完了しました
+[2026-12-06 01:48:14] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：a","url":"\/detail.php?contentid=565414697869963"}
+[2026-12-06 01:48:14] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-06 01:48:14] 取得した購読数: 1
+[2026-12-06 01:48:15] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 01:48:15] 通知送信処理が正常に完了しました
+[2026-12-06 01:54:17] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：物理基礎　問題演習　類題（一部問題不成立。参考までに）","url":"\/detail.php?contentid=130686897133196"}
+[2026-12-06 01:54:17] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-06 01:54:17] 取得した購読数: 1
+[2026-12-06 01:54:18] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 01:54:18] 通知送信処理が正常に完了しました
+[2026-12-06 01:54:40] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（開発）さんから返信が届きました：解答。参考までに","url":"\/detail.php?contentid=454148239572561"}
+[2026-12-06 01:54:40] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-06 01:54:40] 取得した購読数: 1
+[2026-12-06 01:54:40] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 01:54:40] 通知送信処理が正常に完了しました
+[2026-12-06 05:09:38] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：https:\/\/tanelog.yamatcha.net\/d…","url":"\/detail.php?contentid=188994281704089"}
+[2026-12-06 05:09:38] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-06 05:09:38] 取得した購読数: 1
+[2026-12-06 05:09:39] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
+[2026-12-06 05:09:39] 通知送信処理が正常に完了しました

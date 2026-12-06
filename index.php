@@ -2,6 +2,8 @@
 if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
+$register_error = $_SESSION['register_error'] ?? null;
+unset($_SESSION['register_error']); 
 $debug = "";
 require_once __DIR__.'/db.php';
 // すでにログイン済みだったらtimeline.phpに遷移
@@ -158,7 +160,7 @@ if($files !== false && count($files) > 0) {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "タネログ",
-        "alternateName": ["たねろぐ", "TaneLog", "Tanelog"],
+        "alternateName": ["TaneRog","tanerog","たねろぐ", "TaneLog", "Tanelog"],
         "url": "https://tanelog.yamatcha.net"
         }
         </script>
@@ -349,6 +351,24 @@ if($files !== false && count($files) > 0) {
                 text-decoration: none;
                 font-weight: bold;
             }
+            .panels {
+                position: relative;
+                transition: height 0.4s ease;
+            }
+            .panel {
+                position: absolute;
+                top: 0; left: 0;
+                width: 100%;
+                opacity: 0;
+                visibility: hidden;          /* Tabキーで隠れた入力欄に飛ばないように */
+                /*transform: translateY(20px);*/
+                transition: opacity 0.3s ease, transform 0.4s ease, visibility 0.3s;
+            }
+            .panel.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(0);
+            }
 
             /* ==== 機能紹介セクション ==== */
             .features {
@@ -423,6 +443,45 @@ if($files !== false && count($files) > 0) {
                 .intro h1 { font-size: 30px; }
                 .hero-inner { gap: 30px; }
             }
+            .register-btn {
+                width: 100%;
+                background-color: var(--primary-color);
+                color: white;
+                border: none;
+                padding: 12px;
+                border-radius: 6px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 46px;
+            }
+            .register-btn:disabled {
+                background-color: #b8c4b5;
+                cursor: not-allowed;
+            }
+            .register-btn:hover:not(:disabled) {
+                background-color: var(--primary-dark);
+            }
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+            .loading {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: 0.25rem solid rgba(255, 255, 255, 0.2);
+                border-top-color: rgb(255, 255, 255);
+                animation: spin 1s infinite linear;
+            }
         </style>
     </head>
     <body>
@@ -445,28 +504,51 @@ if($files !== false && count($files) > 0) {
                 <div class="login-card">
                     <div class="login-card-header"><img src="img/tanelog_login.png" alt="TaneLog Logo" class="logo">
                 </div>
-                    
-                    <h2>ログイン</h2>
+                <div class="panels" id="panels">
+                    <div class="panel <?php if(!isset($register_error)){ echo 'active';}?>" id="login-panel">
+                        <h2>ログイン</h2>
 
-                    <?php if (isset($error)): ?>
-                        <div class="error-msg"><?= htmlspecialchars($error) ?></div>
-                    <?php endif; ?>
-                    <?php if (isset($_SESSION['redirect_after_login'])):?>
-                        <div class="error-msg">このページにアクセスするにはログインしてください。</div>
-                    <?php endif; ?>
+                        <?php if (isset($error)): ?>
+                            <div class="error-msg"><?= htmlspecialchars($error) ?></div>
+                        <?php endif; ?>
+                        <?php if (isset($_SESSION['redirect_after_login'])):?>
+                            <div class="error-msg">このページにアクセスするにはログインしてください。</div>
+                        <?php endif; ?>
 
-                    <form action="index.php" method="post">
-                        <div class="form-group">
-                            <label>メールアドレス</label>
-                            <input type="email" name="email" placeholder="example@email.com" required value="<?php if(isset($email)) {echo htmlspecialchars($email);} ?>">
-                        </div>
-                        <div class="form-group">
-                            <label>パスワード</label>
-                            <input type="password" name="pass" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit">ログイン</button>
-                    </form>
-                    <p class="link-p">または <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/send_email.php">新規登録</a></p>
+                        <form action="index.php" method="post">
+                            <div class="form-group">
+                                <label>メールアドレス</label>
+                                <input type="email" name="email" placeholder="example@email.com" required value="<?php if(isset($email)) {echo htmlspecialchars($email);} ?>">
+                            </div>
+                            <div class="form-group">
+                                <label>パスワード</label>
+                                <input type="password" name="pass" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit">ログイン</button>
+                        </form>
+                        <p class="link-p">または <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/send_email.php" id="to-register">新規登録</a></p>
+                    </div>
+                    <!--ここから新規登録-->
+                    <div class="panel <?php if(isset($register_error)){ echo 'active';}?>" id="register-panel">
+                        <h2>新規登録</h2>
+
+                        <?php if (!empty($register_error)): ?>
+                            <div class="error-msg"><?= htmlspecialchars($register_error) ?></div>
+                        <?php endif; ?>
+                        <?php if (!empty($_SESSION['info'])):?>
+                            <div class="info-msg"><?= $info ?></div>
+                        <?php endif;?>
+                        <form action="send_email.php" method="post">
+                            <div class="form-group">
+                                <label>メールアドレス</label>
+                                <input type="email" name="email" placeholder="example@email.com" required value="<?php if(isset($_SESSION['email'])){echo htmlspecialchars($_SESSION['email']);}?>">
+                            </div>
+                            <button type="submit" class="register-btn" disabled>次へ</button>
+                        </form>
+                        <p class="link-p">すでにアカウントをお持ちですか？ <a href="login.php" id="to-login">ログイン</a></p>
+                    </div>                    
+                </div>
+
                 </div>
             </div>
         </section>
@@ -496,6 +578,46 @@ if($files !== false && count($files) > 0) {
         <footer>
             &copy; <?= date('Y') ?> TaneLog &middot; <a href="https://yamatcha.net/">プロジェクト一覧</a>
         </footer>
+        <script>
+            const panels = document.getElementById('panels');
+            const loginPanel = document.getElementById('login-panel');
+            const registerPanel = document.getElementById('register-panel');
 
+            function show(target, other) {
+                other.classList.remove('active');
+                target.classList.add('active');
+                panels.style.height = target.offsetHeight + 'px';
+            }
+
+            document.getElementById('to-register').addEventListener('click', function (e) {
+                e.preventDefault();
+                show(registerPanel, loginPanel);
+            });
+
+            document.getElementById('to-login').addEventListener('click', function (e) {
+                e.preventDefault();
+                show(loginPanel, registerPanel);
+            });
+
+            window.addEventListener('load', function () {
+                panels.style.height = document.querySelector('.panel.active').offsetHeight + 'px';
+            });
+
+           let button = registerPanel.querySelector("button");
+           let emailInput = registerPanel.querySelector("input[name='email']");
+
+            function updateButton() {
+                button.disabled = emailInput.value.trim() === "";
+            }
+
+            emailInput.addEventListener("input", updateButton);
+            updateButton(); // 最初に1回実行しておく
+            button.addEventListener("click", () => {
+                button.innerHTML = `<div class="loading"></div>`;
+                setTimeout(() => {
+                    button.innerText = "再度お試しください"
+                }, 10000);
+            });  
+        </script>
     </body>
 </html>

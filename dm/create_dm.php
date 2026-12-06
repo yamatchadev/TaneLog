@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__.'/logincheck.php';
+require_once __DIR__.'/../api/logincheck.php';
 require_once __DIR__.'/../db.php';
 
 if(isset($_GET['talkuser_id'])){
@@ -48,7 +48,7 @@ if(isset($_GET['talkuser_id'])){
         $room_id = $room_id->fetchColumn();
 
     }
-    $url = '/talkroom.php?room_id='.$room_id;
+    $url = 'talkroom.php?room_id='.$room_id;
     header('Location: '.$url);
     exit;
 }

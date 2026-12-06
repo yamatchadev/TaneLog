@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__. '/db.php';
-require_once __DIR__. '/api/header_logincheck.php';
+require_once 'C:/xampp/htdocs/tanelog/db.php';
+require_once 'C:/xampp/htdocs/tanelog/api/header_logincheck.php';
 $stmt = $pdo->prepare("SELECT created_at, header_title, id FROM articles ORDER BY created_at DESC LIMIT 1");
 $stmt->execute();
 $news = $stmt->fetch();
@@ -9,7 +9,7 @@ $recentnews = $news['header_title'];
 $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'].".php";
 
 ?>
-<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="https://tanelog.yamatcha.net/css/style.css">
 <style>
             .header-actions {
                 display: flex;
@@ -135,7 +135,7 @@ $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'
   }
 }
 </style>
-<script src="https://<?= $_SERVER['HTTP_HOST']?>/js/sidemenu.js"></script>
+<script src="https://tanelog.yamatcha.net/js/sidemenu.js"></script>
         <header>
             <div id="header-top">
                 <h1><?= $recentnewsdate; ?> <?= $recentnews; ?><a href="<?= $recentnewsurl ?>">詳細</a></h1>
@@ -143,12 +143,12 @@ $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'
 
             <div class="header-main-row">
                 <div>
-                    <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>"><img src="img/tanelog.png" alt="TaneLog" id="headerLogo"></a>
+                    <a href="https://tanelog.yamatcha.net/"><img src="https://tanelog.yamatcha.net/img/tanelog.png" alt="TaneLog" id="headerLogo"></a>
                 </div>
                 <div class="header-actions">
                     <?php if($_SESSION['login'] === 0):?>
-                        <a href="/index.php" class="btn-flat-border">ログイン</a>
-                        <a href="/send_email.php" class="btn-gradient-3d-orange register-btn">新規登録</a>
+                        <a href="https://tanelog.yamatcha.net/index.php" class="btn-flat-border">ログイン</a>
+                        <a href="https://tanelog.yamatcha.net/send_email.php" class="btn-gradient-3d-orange register-btn">新規登録</a>
                     <?php endif;?>
                     <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="テーマ切り替え">🌙</button>
                     

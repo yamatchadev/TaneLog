@@ -1,8 +1,5 @@
 <html>
     <head>
-        <link rel="stylesheet" href="css/style.css">
-        <script src="js/sidemenu.js"></script>
-        <link rel="stylesheet" href="css/style-light.css">
         <title>404 Not Found</title>
         <style>
                     /* エラー表示用のカードスタイル */
@@ -34,19 +31,21 @@
             font-size: 15px;
             line-height: 1.8;
             color: var(--text-color);
-            text-align: left; /* 文章は左寄りの方が読みやすいため */
+            text-align: center;
             margin: 0 0 25px 0;
         }
 
         </style>
+        <script src="https://tanelog.yamatcha.net/js/theme.js"></script>
     </head>
     <body>
-        <?php require_once 'header.php';?>
+        <?php require_once 'C:/xampp/htdocs/TaneLog/header.php';?>
         <main class="container">
             <div class="error-card">
                 <div class="error-icon">⚠️</div>
-                <p>指定されたページが存在しません。</p>
-
+                <p>指定されたページが存在しません。
+                <br>The page you accessed is not found.</p>
+                <a href="https://tanelog.yamatcha.net/">タイムラインに戻る</a>
             </div>
         </main>
     </body>

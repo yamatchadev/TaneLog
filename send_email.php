@@ -10,7 +10,10 @@ if(isset($_POST['email'])){
         $exist->execute([$email]);
         $exist=$exist->fetchColumn();
         if($exist){
-            $error = "そのメールアドレスは既に登録されています。";
+            $_SESSION['email'] = htmlspecialchars($_POST['email']);
+            $_SESSION['register_error'] = "そのメールアドレスは既に登録されています。";
+            header('Location: index.php');
+            exit;
         }else{
             $stmt=$pdo->prepare("INSERT INTO pre_users (email,verify_code,token) VALUE (?,?,?)");
             $stmt->execute([$email,$code,$token]);
@@ -28,16 +31,25 @@ if(isset($_POST['email'])){
 
             sendGmail($email, $subject, $body);
             $_SESSION['token'] = $token;
-            header("Location:".$_SERVER['REQUEST_URI']. "/../verify_email.php");   
+            header("Location: verify_email.php");   
+            exit;
         }
 
     } else {
-        $error = "メールアドレスが無効です。";
-        $email = htmlspecialchars($_POST['email']);
+        $_SESSION['register_error'] = "メールアドレスが無効です。";
+        $_SESSION['email'] = htmlspecialchars($_POST['email']);
+        header('Location: index.php');
+        exit;
     }
 
 
-
+}
+// ランダム背景を決める
+$dirPath = './background/*';
+$files = glob($dirPath);
+if($files !== false && count($files) > 0) {
+    $randomIndex = array_rand($files);
+    $randombackground = $files[$randomIndex];
 }
 ?>
 <html>
@@ -66,8 +78,19 @@ if(isset($_POST['email'])){
                 justify-content: center;
                 align-items: center;
                 min-height: 100vh;
+                background-image: url('<?= $randombackground ?>');
+                background-size: cover;
+                background-position: center;
+            }
+            body::before{
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(20, 24, 40, 0.45);
+                backdrop-filter: blur(3px);
             }
             .register-card {
+                z-index: 1;
                 background: var(--card-bg);
                 border-radius: 12px;
                 padding: 30px;
