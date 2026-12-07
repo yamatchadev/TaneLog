@@ -436,6 +436,8 @@ header h1 {
                 scroll-margin-top: 200px;
             }
             .front-link {
+                overflow-wrap: anywhere;
+                word-break: break-all;
                 position: relative;
                 z-index: 2;
             }

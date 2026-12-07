@@ -1055,3 +1055,12 @@
 [2026-12-06 08:49:25] 取得した購読数: 1
 [2026-12-06 08:49:25] 送信成功: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5
 [2026-12-06 08:49:25] 通知送信処理が正常に完了しました
+[2026-12-06 15:02:04] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：https:\/\/www.youtube.com\/watch?…","url":"\/detail.php?contentid=224666686330269"}
+[2026-12-06 15:02:05] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-06 15:02:05] 取得した購読数: 1
+[2026-12-06 15:02:05] 送信失敗: https://fcm.googleapis.com/fcm/send/eWlI1PvhN18:APA91bHqxoUDXOi8d5ODkEfk3rVjSmMkug6Y5FEEzP4kD-O-ym-eqrQHQwha8mewwuvxTMNCOvYxAlSFGMnrcCtdqer9oiIvTbtlZZf0zls1X_gg-5Kqi9kTcUyPfq6fEgK4NXecPTg5 理由: Gone
+[2026-12-06 15:02:05] 通知送信処理が正常に完了しました
+[2026-12-07 09:35:47] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：https:\/\/tanelog.yamatcha.net\/s…","url":"\/detail.php?contentid=022525039640309"}
+[2026-12-07 09:35:47] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-07 09:35:47] 取得した購読数: 0
+[2026-12-07 09:35:47] 通知送信処理が正常に完了しました
