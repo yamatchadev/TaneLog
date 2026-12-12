@@ -25,6 +25,7 @@ if(!$current_user){
     header('Location: logout.php');
     exit;
 }
+
 // ログインユーザー用のアイコンパスを確定
 $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $current_user['icon_path']))
     ? htmlspecialchars($current_user['icon_path'])
@@ -32,38 +33,78 @@ $current_icon_src = ($current_user['icon_path'] && file_exists(__DIR__ . '/' . $
 // ──────────────────────────────────────────
 //アカウント何周年
 if($current_user['created_at']){}
-// 投稿一覧取得（投稿者名も一緒に）
-$stmt = $pdo->prepare(
-    "SELECT posts.*,
-       users.nickname, users.icon_path, users.username,
-       COUNT(DISTINCT likes.id) AS like_count,
-       COUNT(DISTINCT replies.id) AS reply_count,
-       SUM(CASE WHEN likes.user_id = ? THEN 1 ELSE 0 END) AS liked_by_me
-     FROM posts
-     JOIN users ON posts.user_id = users.id
-     LEFT JOIN posts AS replies ON replies.parent_id = posts.id
-     LEFT JOIN likes ON likes.post_id = posts.id
-     WHERE posts.parent_id IS NULL AND posts.deleted = 0
-     GROUP BY posts.id
-     ORDER BY posts.created_at DESC
-    "
-);
-$stmt->execute([$_SESSION['user_id']]);
-$posts = $stmt->fetchALL();
-
-// ── 添付ファイルを一括取得 ──
-$post_ids = array_column($posts, 'id');
-$attachments_map = [];
-
-if (!empty($post_ids)) {
-    $placeholders = implode(',', array_fill(0, count($post_ids), '?'));
-    $att_stmt = $pdo->prepare(
-        "SELECT * FROM attachments WHERE post_id IN ($placeholders) ORDER BY id ASC"
+// 親友以外は最近の投稿のみ見れる
+$allowed = [16,17,18,21,24,25,27,31,33,34,35,40,41,43,44];
+if(in_array($_SESSION['user_id'], $allowed, true)){
+    
+    // 投稿一覧取得（投稿者名も一緒に）
+    $stmt = $pdo->prepare(
+        "SELECT posts.*,
+        users.nickname, users.icon_path, users.username,
+        COUNT(DISTINCT likes.id) AS like_count,
+        COUNT(DISTINCT replies.id) AS reply_count,
+        SUM(CASE WHEN likes.user_id = ? THEN 1 ELSE 0 END) AS liked_by_me
+        FROM posts
+        JOIN users ON posts.user_id = users.id
+        LEFT JOIN posts AS replies ON replies.parent_id = posts.id
+        LEFT JOIN likes ON likes.post_id = posts.id
+        WHERE posts.parent_id IS NULL AND posts.deleted = 0
+        GROUP BY posts.id
+        ORDER BY posts.created_at DESC
+        "
     );
-    $att_stmt->execute($post_ids);
-    foreach ($att_stmt->fetchAll() as $att) {
-        $attachments_map[$att['post_id']][] = $att;
+    $stmt->execute([$_SESSION['user_id']]);
+    $posts = $stmt->fetchALL();
+
+    // ── 添付ファイルを一括取得 ──
+    $post_ids = array_column($posts, 'id');
+    $attachments_map = [];
+
+    if (!empty($post_ids)) {
+        $placeholders = implode(',', array_fill(0, count($post_ids), '?'));
+        $att_stmt = $pdo->prepare(
+            "SELECT * FROM attachments WHERE post_id IN ($placeholders) ORDER BY id ASC"
+        );
+        $att_stmt->execute($post_ids);
+        foreach ($att_stmt->fetchAll() as $att) {
+            $attachments_map[$att['post_id']][] = $att;
+        }
     }
+
+}else{
+    // 投稿一覧取得（投稿者名も一緒に）(親友以外、最新４０件。)
+    $stmt = $pdo->prepare(
+        "SELECT posts.*,
+        users.nickname, users.icon_path, users.username,
+        COUNT(DISTINCT likes.id) AS like_count,
+        COUNT(DISTINCT replies.id) AS reply_count,
+        SUM(CASE WHEN likes.user_id = ? THEN 1 ELSE 0 END) AS liked_by_me
+        FROM posts
+        JOIN users ON posts.user_id = users.id
+        LEFT JOIN posts AS replies ON replies.parent_id = posts.id
+        LEFT JOIN likes ON likes.post_id = posts.id
+        WHERE posts.parent_id IS NULL AND posts.deleted = 0 AND posts.created_at >= '2026-10-10 21:53:00'
+        GROUP BY posts.id
+        ORDER BY posts.created_at DESC
+        "
+    );
+    $stmt->execute([$_SESSION['user_id']]);
+    $posts = $stmt->fetchALL();
+
+    // ── 添付ファイルを一括取得 ──
+    $post_ids = array_column($posts, 'id');
+    $attachments_map = [];
+
+    if (!empty($post_ids)) {
+        $placeholders = implode(',', array_fill(0, count($post_ids), '?'));
+        $att_stmt = $pdo->prepare(
+            "SELECT * FROM attachments WHERE post_id IN ($placeholders) ORDER BY id ASC"
+        );
+        $att_stmt->execute($post_ids);
+        foreach ($att_stmt->fetchAll() as $att) {
+            $attachments_map[$att['post_id']][] = $att;
+        }
+    }    
 }
 
 $latest_id = !empty($posts) ? $posts[0]['id'] : 0;
@@ -183,7 +224,7 @@ function linkifyContent($rawText) {
 <?php require_once 'header.php';?>
 <main class="container">
     
-    <p>【スマートフォンユーザーの方へ】プッシュ通知のテストのため、通知オンにご協力お願いします。<br><a href="detail.php?contentid=335468665296368">購読方法</a></p>
+    <p>プッシュ通知のテストのため、通知オンにご協力お願いします。<a href="detail.php?contentid=335468665296368">購読方法</a></p>
     <?php $_SESSION['form_url'] = "timeline.php";?>
     <?php require_once 'postform.php';?>
 

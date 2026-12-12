@@ -161,7 +161,7 @@ if($files !== false && count($files) > 0) {
         "@type": "WebSite",
         "name": "タネログ",
         "alternateName": ["TaneRog","tanerog","たねろぐ", "TaneLog", "Tanelog"],
-        "url": "https://tanelog.yamatcha.net"
+        "url": "https://tanelog.app"
         }
         </script>
         <script>

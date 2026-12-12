@@ -2,8 +2,8 @@
 // ① 初期テーマの決定とCSS読み込み（即時実行・head内で使う想定）
 (function () {
     var theme = localStorage.getItem('theme') || 'light';
-    document.write('<link rel="stylesheet" href="https://tanelog.yamatcha.net/css/style.css">');
-    document.write('<link rel="stylesheet" id="theme-link" href="https://tanelog.yamatcha.net/css/style-' + theme + '.css">');
+    document.write('<link rel="stylesheet" href="https://tanelog.app/css/style.css">');
+    document.write('<link rel="stylesheet" id="theme-link" href="https://tanelog.app/css/style-' + theme + '.css">');
 })();
 
 // ② ボタン操作・ロゴ切り替えなど（DOM構築後に実行）
@@ -22,18 +22,18 @@ document.addEventListener('DOMContentLoaded', () => {
     updateToggleBtnIcon(currentTheme);
 
     if (headerLogo) {
-        headerLogo.src = currentTheme === 'dark' ? 'https://tanelog.yamatcha.net/img/logo_dark.png' : 'https://tanelog.yamatcha.net/img/tanelog.png';
+        headerLogo.src = currentTheme === 'dark' ? 'https://tanelog.app/img/logo_dark.png' : 'https://tanelog.app/img/tanelog.png';
     }
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
-            const isDark = themeLink.href.includes('https://tanelog.yamatcha.net/css/style-dark.css');
+            const isDark = themeLink.href.includes('https://tanelog.app/css/style-dark.css');
             const newTheme = isDark ? 'light' : 'dark';
 
-            themeLink.href = newTheme === 'dark' ? 'https://tanelog.yamatcha.net/css/style-dark.css' : 'https://tanelog.yamatcha.net/css/style-light.css';
+            themeLink.href = newTheme === 'dark' ? 'https://tanelog.app/css/style-dark.css' : 'https://tanelog.app/css/style-light.css';
             updateToggleBtnIcon(newTheme);
             if (headerLogo) {
-                headerLogo.src = newTheme === 'dark' ? 'https://tanelog.yamatcha.net/img/logo_dark.png' : 'https://tanelog.yamatcha.net/img/tanelog.png';
+                headerLogo.src = newTheme === 'dark' ? 'https://tanelog.app/img/logo_dark.png' : 'https://tanelog.app/img/tanelog.png';
             }
 
             localStorage.setItem('theme', newTheme);

@@ -320,7 +320,7 @@ sendPushNotificationCore(
       <p>Web Pushの送信には、サーバーの身元を示すVAPID鍵（公開鍵・秘密鍵のペア）が必要です。<code>minishlink/web-push</code>付属のコマンドで生成し、環境変数ではなく設定用の<code>config.php</code>に切り出して管理するようにしました。</p>
 
       <pre><code>// config.php（.gitignore対象）
-define('VAPID_SUBJECT', 'https://tanelog.yamatcha.net');
+define('VAPID_SUBJECT', 'https://tanelog.app');
 define('VAPID_PUBLIC_KEY', '...');
 define('VAPID_PRIVATE_KEY', '...');</code></pre>
 

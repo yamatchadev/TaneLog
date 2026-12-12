@@ -36,7 +36,7 @@
         }
 
         </style>
-        <script src="https://tanelog.yamatcha.net/js/theme.js"></script>
+        <script src="https://tanelog.app/js/theme.js"></script>
     </head>
     <body>
         <?php require_once 'C:/xampp/htdocs/TaneLog/header.php';?>
@@ -45,7 +45,7 @@
                 <div class="error-icon">⚠️</div>
                 <p>指定されたページが存在しません。
                 <br>The page you accessed is not found.</p>
-                <a href="https://tanelog.yamatcha.net/">タイムラインに戻る</a>
+                <a href="https://tanelog.app/">タイムラインに戻る</a>
             </div>
         </main>
     </body>

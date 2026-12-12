@@ -363,7 +363,7 @@ if ($username === false) {
         </div>
 
         <div class="form-footer">
-            <a href="<?= $_SERVER['HTTP_REFERER'] ?? 'timeline.php'; ?>" class="back-link">← 戻る</a>
+            <a href="timeline.php" class="back-link">← タイムラインに戻る</a>
             <button type="submit" class="submit-btn">変更を適用</button>
         </div>
     </form>

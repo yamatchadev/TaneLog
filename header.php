@@ -9,7 +9,7 @@ $recentnews = $news['header_title'];
 $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'].".php";
 
 ?>
-<link rel="stylesheet" href="https://tanelog.yamatcha.net/css/style.css">
+<link rel="stylesheet" href="https://tanelog.app/css/style.css">
 <style>
             .header-actions {
                 display: flex;
@@ -135,7 +135,7 @@ $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'
   }
 }
 </style>
-<script src="https://tanelog.yamatcha.net/js/sidemenu.js"></script>
+<script src="https://tanelog.app/js/sidemenu.js"></script>
         <header>
             <div id="header-top">
                 <h1><?= $recentnewsdate; ?> <?= $recentnews; ?><a href="<?= $recentnewsurl ?>">詳細</a></h1>
@@ -143,12 +143,12 @@ $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'
 
             <div class="header-main-row">
                 <div>
-                    <a href="https://tanelog.yamatcha.net/"><img src="https://tanelog.yamatcha.net/img/tanelog.png" alt="TaneLog" id="headerLogo"></a>
+                    <a href="https://tanelog.app/"><img src="https://tanelog.app/img/tanelog.png" alt="TaneLog" id="headerLogo"></a>
                 </div>
                 <div class="header-actions">
                     <?php if($_SESSION['login'] === 0):?>
-                        <a href="https://tanelog.yamatcha.net/index.php" class="btn-flat-border">ログイン</a>
-                        <a href="https://tanelog.yamatcha.net/send_email.php" class="btn-gradient-3d-orange register-btn">新規登録</a>
+                        <a href="https://tanelog.app/index.php" class="btn-flat-border">ログイン</a>
+                        <a href="https://tanelog.app/send_email.php" class="btn-gradient-3d-orange register-btn">新規登録</a>
                     <?php endif;?>
                     <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="テーマ切り替え">🌙</button>
                     

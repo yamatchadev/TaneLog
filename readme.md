@@ -1,7 +1,7 @@
 # TaneLog Social App
 
 PHP・MySQL・バニラJavaScriptで構築した、学習目的のソーシャルタイムラインWebアプリです。
-https://TaneLog.yamatcha.net
+https://tanelog.app
 ---
 
 ## 📸 スクリーンショット

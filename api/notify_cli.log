@@ -1081,3 +1081,132 @@
 [2026-12-08 07:46:40] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
 [2026-12-08 07:46:40] 取得した購読数: 0
 [2026-12-08 07:46:40] 通知送信処理が正常に完了しました
+[2026-12-09 07:19:27] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：【ドメインを変更します】\r\n旧URL: https:\/\/ta…","url":"\/detail.php?contentid=648464513903310"}
+[2026-12-09 07:19:27] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-09 07:19:27] 取得した購読数: 0
+[2026-12-09 07:19:27] 通知送信処理が正常に完了しました
+[2026-12-09 08:12:47] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：ドメイン変更に伴い、再度通知の購読をお願いいたします。お手数…","url":"\/detail.php?contentid=459492973097022"}
+[2026-12-09 08:12:47] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-09 08:12:47] 取得した購読数: 0
+[2026-12-09 08:12:47] 通知送信処理が正常に完了しました
+[2026-12-09 12:11:36] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：城の崎にて　学習課題ノート　模範解答","url":"\/detail.php?contentid=589107665056024"}
+[2026-12-09 12:11:36] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-09 12:11:36] 取得した購読数: 0
+[2026-12-09 12:11:36] 通知送信処理が正常に完了しました
+[2026-12-09 12:13:50] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：arigatou","url":"\/detail.php?contentid=369296379186324"}
+[2026-12-09 12:13:50] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-09 12:13:50] 取得した購読数: 2
+[2026-12-09 12:13:50] 送信失敗: https://fcm.googleapis.com/fcm/send/cWVXN9MHumw:APA91bE-82Un211PWCjxcwVOJBiCHMZghlSUas9pB-PVptebAJrFXsC3mjAFzSedu5QfWwPvSY7jOYKQPGgOI9GgcDaWpm0cE6uYszLZdGdvRQzMZn-WFv9O0g7HVezqVBClLNLGNon3 理由: Gone
+[2026-12-09 12:13:50] 送信成功: https://fcm.googleapis.com/fcm/send/daMA-MPkCuI:APA91bFnaJSLaTeqMweSIv-f6E8gFIEOsb-P2Vy1vC8OgZ-THJnLCXBs5YNyQK13wctJZavtmpumSba_2y-TCVjkMwGn8jUrBZ2ylcLBrXRD-gFINUC9uTSg85KK2k7g_Gwz1jJnJnmd
+[2026-12-09 12:13:50] 通知送信処理が正常に完了しました
+[2026-12-09 12:15:16] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：unchi","url":"\/detail.php?contentid=100067004489327"}
+[2026-12-09 12:15:16] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-09 12:15:16] 取得した購読数: 1
+[2026-12-09 12:15:17] 送信成功: https://wns2-pn1p.notify.windows.com/w/?token=BQYAAADq60UD0W6ZXLir6k6UeMqj5sYSJkUykOxOaCNP%2fTuJ0sf%2bNnVH7FrLKEgwtGEleCXzfME3xo4qwRHP2LNREDXFoGP4smyhPgzmdH7Qdwz0xO4KzDRBswropsvXWyOeL0obKgvdVFSbeWVt94nAmmT1FWMoLk5rIhMDwDdGCFRfKHNV%2ftARtkM4bGb7AgA3pEZUcVSixQbRiXb51ejBYpnU1gJErG3m5zvBvr5yys20UQgC0PNxAToRZTS8CDk%2fwi9uyFktIhVKpL2x%2fJFeQujirllVqk%2fH42MCQ%2brprL%2fBF6GsAIqPlP3Iz3IM7%2bBpuA4%3d
+[2026-12-09 12:15:17] 通知送信処理が正常に完了しました
+[2026-12-09 12:16:12] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：ういーっす","url":"\/detail.php?contentid=733972727029880"}
+[2026-12-09 12:16:12] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-09 12:16:12] 取得した購読数: 1
+[2026-12-09 12:16:13] 送信成功: https://wns2-pn1p.notify.windows.com/w/?token=BQYAAADq60UD0W6ZXLir6k6UeMqj5sYSJkUykOxOaCNP%2fTuJ0sf%2bNnVH7FrLKEgwtGEleCXzfME3xo4qwRHP2LNREDXFoGP4smyhPgzmdH7Qdwz0xO4KzDRBswropsvXWyOeL0obKgvdVFSbeWVt94nAmmT1FWMoLk5rIhMDwDdGCFRfKHNV%2ftARtkM4bGb7AgA3pEZUcVSixQbRiXb51ejBYpnU1gJErG3m5zvBvr5yys20UQgC0PNxAToRZTS8CDk%2fwi9uyFktIhVKpL2x%2fJFeQujirllVqk%2fH42MCQ%2brprL%2fBF6GsAIqPlP3Iz3IM7%2bBpuA4%3d
+[2026-12-09 12:16:13] 通知送信処理が正常に完了しました
+[2026-12-09 12:16:56] 通知送信処理を開始: {"target_user_ids":[24,21],"title":"TaneLog","body":"usoさんが新しい投稿をしました：tuui","url":"\/detail.php?contentid=947858178798803"}
+[2026-12-09 12:16:57] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?)
+[2026-12-09 12:16:57] 取得した購読数: 1
+[2026-12-09 12:16:57] 送信成功: https://fcm.googleapis.com/fcm/send/daMA-MPkCuI:APA91bFnaJSLaTeqMweSIv-f6E8gFIEOsb-P2Vy1vC8OgZ-THJnLCXBs5YNyQK13wctJZavtmpumSba_2y-TCVjkMwGn8jUrBZ2ylcLBrXRD-gFINUC9uTSg85KK2k7g_Gwz1jJnJnmd
+[2026-12-09 12:16:57] 通知送信処理が正常に完了しました
+[2026-12-10 12:20:45] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんが新しい投稿をしました：aaaaaa","url":"\/detail.php?contentid=458452854716691"}
+[2026-12-10 12:20:45] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-10 12:20:45] 取得した購読数: 4
+[2026-12-10 12:20:45] 送信失敗: https://fcm.googleapis.com/fcm/send/daMA-MPkCuI:APA91bFnaJSLaTeqMweSIv-f6E8gFIEOsb-P2Vy1vC8OgZ-THJnLCXBs5YNyQK13wctJZavtmpumSba_2y-TCVjkMwGn8jUrBZ2ylcLBrXRD-gFINUC9uTSg85KK2k7g_Gwz1jJnJnmd 理由: Gone
+[2026-12-10 12:20:45] 送信失敗: https://fcm.googleapis.com/fcm/send/dgifRr-l248:APA91bFV93dY1DrRacnKIs7wMRUn187k9UAtH12XE4TTERbcn4roGCYiyFhlb5B2rq7NxqmidZ0xNanrhKzUALXw8qU5xSaAsH7ETkc0rWYZBNUuQ6FhL2SDUE6S-wN_5UTjBWSxNwip 理由: Gone
+[2026-12-10 12:20:46] 送信失敗: https://fcm.googleapis.com/fcm/send/eVwAOxly-Pw:APA91bEALMOLhG3sDQl2amK-Vts_ICNa5thwvwke85eL_icF6-81h_AfFk1PcoPmFYflzZBEJqzcnO9fWr5PdO6Kym_WfGoJmwZGNYGQ36enj7DgZqYH6Ea12PiHpcrxjIr-y5s3CSUw 理由: Gone
+[2026-12-10 12:20:46] 送信成功: https://fcm.googleapis.com/fcm/send/dzq0H-FSm7s:APA91bFk8GEBHUXK6ay6ySI-N3iolTITC3Wjp31esh5XDKdeSiIDJle7GzsuZgxA4V__I5rS5Ful0NVn_IhrzL7qh7IIxVJznQut-JxH8mo73ppVVZWHoiA8kFk_o5lyL_diMgPwcU3C
+[2026-12-10 12:20:46] 通知送信処理が正常に完了しました
+[2026-12-10 12:27:45] エラー: 引数が渡されていません
+[2026-12-10 12:27:57] エラー: 引数が渡されていません
+[2026-12-10 12:28:06] エラー: 引数が渡されていません
+[2026-12-10 12:30:18] エラー: 引数が渡されていません
+[2026-12-10 12:35:41] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんから返信が届きました：sadadsasdasd","url":"\/detail.php?contentid=193595138936051"}
+[2026-12-10 12:35:41] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-10 12:35:41] 取得した購読数: 1
+[2026-12-10 12:35:41] 送信成功: https://fcm.googleapis.com/fcm/send/dzq0H-FSm7s:APA91bFk8GEBHUXK6ay6ySI-N3iolTITC3Wjp31esh5XDKdeSiIDJle7GzsuZgxA4V__I5rS5Ful0NVn_IhrzL7qh7IIxVJznQut-JxH8mo73ppVVZWHoiA8kFk_o5lyL_diMgPwcU3C
+[2026-12-10 12:35:41] 通知送信処理が正常に完了しました
+[2026-12-10 12:36:09] エラー: 引数が渡されていません
+[2026-12-10 12:37:53] エラー: 引数が渡されていません
+[2026-12-10 12:41:48] エラー: 引数が渡されていません
+[2026-12-10 13:09:33] エラー: 引数が渡されていません
+[2026-12-11 11:33:53] エラー: 引数が渡されていません
+[2026-12-11 11:33:54] エラー: 引数が渡されていません
+[2026-12-11 11:33:54] エラー: 引数が渡されていません
+[2026-12-11 11:33:54] エラー: 引数が渡されていません
+[2026-12-11 11:33:54] エラー: 引数が渡されていません
+[2026-12-11 11:33:54] エラー: 引数が渡されていません
+[2026-12-12 03:52:20] エラー: 引数が渡されていません
+[2026-12-12 03:52:21] エラー: 引数が渡されていません
+[2026-12-12 03:52:21] エラー: 引数が渡されていません
+[2026-12-12 03:52:21] エラー: 引数が渡されていません
+[2026-12-12 03:52:21] エラー: 引数が渡されていません
+[2026-12-12 03:52:21] エラー: 引数が渡されていません
+[2026-12-12 03:52:22] エラー: 引数が渡されていません
+[2026-12-12 03:52:22] エラー: 引数が渡されていません
+[2026-12-12 03:52:22] エラー: 引数が渡されていません
+[2026-12-12 03:52:22] エラー: 引数が渡されていません
+[2026-12-12 03:52:27] エラー: 引数が渡されていません
+[2026-12-12 03:52:27] エラー: 引数が渡されていません
+[2026-12-12 03:52:28] エラー: 引数が渡されていません
+[2026-12-12 03:52:28] エラー: 引数が渡されていません
+[2026-12-12 03:52:28] エラー: 引数が渡されていません
+[2026-12-12 03:52:29] エラー: 引数が渡されていません
+[2026-12-12 03:52:29] エラー: 引数が渡されていません
+[2026-12-12 03:52:29] エラー: 引数が渡されていません
+[2026-12-12 03:52:29] エラー: 引数が渡されていません
+[2026-12-12 09:21:32] エラー: 引数が渡されていません
+[2026-12-12 12:25:27] エラー: 引数が渡されていません
+[2026-12-12 12:29:19] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました城の崎にて　学習課題ノート　模範解答","url":"\/detail.php?contentid="}
+[2026-12-12 12:29:19] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:29:19] 取得した購読数: 1
+[2026-12-12 12:29:20] 送信失敗: https://fcm.googleapis.com/fcm/send/dzq0H-FSm7s:APA91bFk8GEBHUXK6ay6ySI-N3iolTITC3Wjp31esh5XDKdeSiIDJle7GzsuZgxA4V__I5rS5Ful0NVn_IhrzL7qh7IIxVJznQut-JxH8mo73ppVVZWHoiA8kFk_o5lyL_diMgPwcU3C 理由: Gone
+[2026-12-12 12:29:20] 通知送信処理が正常に完了しました
+[2026-12-12 12:30:08] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました城の崎にて　学習課題ノート　模範解答","url":"\/detail.php?contentid=589107665056024"}
+[2026-12-12 12:30:08] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:30:08] 取得した購読数: 0
+[2026-12-12 12:30:08] 通知送信処理が正常に完了しました
+[2026-12-12 12:30:35] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしましたドメイン変更に伴い、再度通知の購読をお願いいたします。お手数…","url":"\/detail.php?contentid=459492973097022"}
+[2026-12-12 12:30:35] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:30:35] 取得した購読数: 0
+[2026-12-12 12:30:35] 通知送信処理が正常に完了しました
+[2026-12-12 12:30:55] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました城の崎にて　学習課題ノート　模範解答","url":"\/detail.php?contentid=589107665056024"}
+[2026-12-12 12:30:55] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:30:55] 取得した購読数: 1
+[2026-12-12 12:30:55] 送信成功: https://fcm.googleapis.com/fcm/send/d3z9Qt5jt20:APA91bGIpnmMHgnzydRNFtSLBD6PAD_L5iZkRnsWmu30sHRbSHpqQ5ElTOuI84Ex-bYNS9KObo51EpiLWuzl0WkBMPZt8GwAqtWu57oTS8RxcrVZI11LVquoDmOznbVPWwGD1q84bg3S
+[2026-12-12 12:30:55] 通知送信処理が正常に完了しました
+[2026-12-12 12:31:25] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました「ドメイン変更に伴い、再度通知の購読をお願いいたします。お手数…」","url":"\/detail.php?contentid=459492973097022"}
+[2026-12-12 12:31:25] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:31:25] 取得した購読数: 1
+[2026-12-12 12:31:25] 送信成功: https://fcm.googleapis.com/fcm/send/d3z9Qt5jt20:APA91bGIpnmMHgnzydRNFtSLBD6PAD_L5iZkRnsWmu30sHRbSHpqQ5ElTOuI84Ex-bYNS9KObo51EpiLWuzl0WkBMPZt8GwAqtWu57oTS8RxcrVZI11LVquoDmOznbVPWwGD1q84bg3S
+[2026-12-12 12:31:25] 通知送信処理が正常に完了しました
+[2026-12-12 12:31:41] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんから返信が届きました：aaaa","url":"\/detail.php?contentid=452349025342160"}
+[2026-12-12 12:31:41] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:31:41] 取得した購読数: 1
+[2026-12-12 12:31:41] 送信成功: https://fcm.googleapis.com/fcm/send/d3z9Qt5jt20:APA91bGIpnmMHgnzydRNFtSLBD6PAD_L5iZkRnsWmu30sHRbSHpqQ5ElTOuI84Ex-bYNS9KObo51EpiLWuzl0WkBMPZt8GwAqtWu57oTS8RxcrVZI11LVquoDmOznbVPWwGD1q84bg3S
+[2026-12-12 12:31:41] 通知送信処理が正常に完了しました
+[2026-12-12 12:31:58] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました：ドメイン変更に伴い、再度通知の購読をお願いいたします。お手数…","url":"\/detail.php?contentid=459492973097022"}
+[2026-12-12 12:31:58] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:31:58] 取得した購読数: 1
+[2026-12-12 12:31:59] 送信成功: https://fcm.googleapis.com/fcm/send/d3z9Qt5jt20:APA91bGIpnmMHgnzydRNFtSLBD6PAD_L5iZkRnsWmu30sHRbSHpqQ5ElTOuI84Ex-bYNS9KObo51EpiLWuzl0WkBMPZt8GwAqtWu57oTS8RxcrVZI11LVquoDmOznbVPWwGD1q84bg3S
+[2026-12-12 12:31:59] 通知送信処理が正常に完了しました
+[2026-12-12 12:34:29] 通知送信処理を開始: {"target_user_ids":[18],"title":"TaneLog","body":"aassasasassaさんがあなたの投稿にいいねしました：arigatou","url":"\/detail.php?contentid=369296379186324"}
+[2026-12-12 12:34:29] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 12:34:29] 取得した購読数: 1
+[2026-12-12 12:34:29] 送信成功: https://wns2-pn1p.notify.windows.com/w/?token=BQYAAADq60UD0W6ZXLir6k6UeMqj5sYSJkUykOxOaCNP%2fTuJ0sf%2bNnVH7FrLKEgwtGEleCXzfME3xo4qwRHP2LNREDXFoGP4smyhPgzmdH7Qdwz0xO4KzDRBswropsvXWyOeL0obKgvdVFSbeWVt94nAmmT1FWMoLk5rIhMDwDdGCFRfKHNV%2ftARtkM4bGb7AgA3pEZUcVSixQbRiXb51ejBYpnU1gJErG3m5zvBvr5yys20UQgC0PNxAToRZTS8CDk%2fwi9uyFktIhVKpL2x%2fJFeQujirllVqk%2fH42MCQ%2brprL%2fBF6GsAIqPlP3Iz3IM7%2bBpuA4%3d
+[2026-12-12 12:34:29] 通知送信処理が正常に完了しました
+[2026-12-12 15:19:22] 通知送信処理を開始: {"target_user_ids":[27,34,25,21,35,16,40,17,18,33,31,41,43],"title":"TaneLog","body":"TaneLog（開発）さんが新しい投稿をしました：作った理由がわからない","url":"\/detail.php?contentid=032731070545397"}
+[2026-12-12 15:19:22] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)
+[2026-12-12 15:19:22] 取得した購読数: 1
+[2026-12-12 15:19:23] 送信成功: https://wns2-pn1p.notify.windows.com/w/?token=BQYAAADq60UD0W6ZXLir6k6UeMqj5sYSJkUykOxOaCNP%2fTuJ0sf%2bNnVH7FrLKEgwtGEleCXzfME3xo4qwRHP2LNREDXFoGP4smyhPgzmdH7Qdwz0xO4KzDRBswropsvXWyOeL0obKgvdVFSbeWVt94nAmmT1FWMoLk5rIhMDwDdGCFRfKHNV%2ftARtkM4bGb7AgA3pEZUcVSixQbRiXb51ejBYpnU1gJErG3m5zvBvr5yys20UQgC0PNxAToRZTS8CDk%2fwi9uyFktIhVKpL2x%2fJFeQujirllVqk%2fH42MCQ%2brprL%2fBF6GsAIqPlP3Iz3IM7%2bBpuA4%3d
+[2026-12-12 15:19:23] 通知送信処理が正常に完了しました
+[2026-12-12 15:23:34] 通知送信処理を開始: {"target_user_ids":[24],"title":"TaneLog","body":"TaneLog（開発）さんから返信が届きました：結局動きませんでした。","url":"\/detail.php?contentid=937914965981211"}
+[2026-12-12 15:23:34] 実行するSQL: SELECT id, endpoint, p256dh_key, auth_key FROM push_subscriptions WHERE user_id IN (?)
+[2026-12-12 15:23:34] 取得した購読数: 1
+[2026-12-12 15:23:34] 送信成功: https://fcm.googleapis.com/fcm/send/d3z9Qt5jt20:APA91bGIpnmMHgnzydRNFtSLBD6PAD_L5iZkRnsWmu30sHRbSHpqQ5ElTOuI84Ex-bYNS9KObo51EpiLWuzl0WkBMPZt8GwAqtWu57oTS8RxcrVZI11LVquoDmOznbVPWwGD1q84bg3S
+[2026-12-12 15:23:34] 通知送信処理が正常に完了しました

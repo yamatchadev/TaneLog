@@ -1,7 +1,7 @@
 <?php
 require 'vendor/autoload.php';
 
-function sendGmail(string $to, string $subject, string $body): void
+function sendGmail(string $to, string $subject, string $body, bool $isHtml = false): void
 {
     require_once 'C:/yamatcha_env/secret.php';
     $client = new Google\Client();
@@ -15,19 +15,20 @@ function sendGmail(string $to, string $subject, string $body): void
     // トークンが期限切れなら自動更新
     if ($client->isAccessTokenExpired()) {
         $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
-        file_put_contents('../token_gmail.json', json_encode($client->getAccessToken()));
+        file_put_contents('C:/yamatcha_env/token_gmail.json', json_encode($client->getAccessToken()));
     }
 
     $service = new Google\Service\Gmail($client);
 
     // RFC 2822 形式のメールを作成
+    $contentType = $isHtml ? 'text/html' : 'text/plain';
     $message  = "To: {$to}\r\n";
     $message .= "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n";
     $message .= "MIME-Version: 1.0\r\n";
-    $message .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $message .= "Content-Type: {$contentType}; charset=UTF-8\r\n";
     $message .= "Content-Transfer-Encoding: base64\r\n";
     $message .= "\r\n";
-    $message .= base64_encode($body);
+    $message .= chunk_split(base64_encode($body));
 
     // Gmail API 用にエンコード（URL-safe Base64）
     $encodedMessage = rtrim(strtr(base64_encode($message), '+/', '-_'), '=');

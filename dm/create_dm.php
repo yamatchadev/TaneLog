@@ -18,7 +18,7 @@ if(isset($_GET['talkuser_id'])){
     if(!$conv_id){
         // 新しくDMつくる(存在するユーザーか確認)
 
-        $user_exist = $pdo->prepare("SELECT EXISTS(SELECT * FROM users WHERE id = ?) AS is_exists;");
+        $user_exist = $pdo->prepare("SELECT EXISTS(SELECT 1 FROM users WHERE id = ?) AS is_exists;");
         $user_exist ->execute([$talkuser_id]);
         $user_exist = $user_exist->fetch();
         if(!$user_exist['is_exists']){

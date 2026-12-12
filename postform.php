@@ -226,7 +226,7 @@ console.log('取得したpost_id:', post_id); // ← 追加
     }
 
     const contentid = postJson.contentid;
-    window.location.href = 'detail.php?contentid='+contentid;
+    window.location.href = 'timeline.php#'+contentid;
 });
         </script>
         </div>
