@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/notify_function_core.php';
 
-$logFile = __DIR__ . '/notify_cli.log';
+$logFile = 'C:/yamatcha_log/tanelog/notify_cli.log';
 
 function writeLog(string $logFile, string $message): void
 {

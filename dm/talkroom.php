@@ -21,11 +21,10 @@ if(is_null($error)){
     $stmt = $pdo->prepare("SELECT u.id, u.username, u.nickname, u.icon_path FROM conversation_members AS cm 
                            JOIN users AS u ON cm.user_id = u.id WHERE cm.conversation_id = ? AND cm.user_id != ?");
     $stmt->execute([$room['id'],$_SESSION['user_id']]);
-    $partner = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    if(!$partner){
-        $partner = ['id' => 0, 'username' => 'deleted_user', 'nickname' => '退会したユーザー', 'icon_path' => null];
+    $partners = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if(!$partners){
+        $partners = ['id' => 0, 'username' => 'deleted_user', 'nickname' => '退会したユーザー', 'icon_path' => null];
     }
-    var_dump($partner);
     //メッセージ取得
     $stmt = $pdo->prepare("SELECT m.id,m.sender_id,m.body,m.sent_at, u.nickname FROM messages AS m
                            LEFT JOIN users as u ON m.sender_id = u.id
@@ -36,7 +35,7 @@ if(is_null($error)){
     if(empty($messages)){
         $info = 'まだトークがありません。話しかけてみましょう！';
     }else{
-        var_dump($messages);
+        $messages = array_reverse($messages);
     }
 }else{
     var_dump($error);
@@ -45,25 +44,34 @@ if(is_null($error)){
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title><?php if(!isset($_SESSION['error'])){ echo $partner['nickname']."さんとのDM";}else{echo 'エラー - TaneLog';} ?></title>
+        <title><?php if(!isset($_SESSION['error'])){ echo htmlspecialchars($partners[0]['nickname'])."(@".$partners[0]['username'].")さんとのDM";}else{echo 'エラー - TaneLog';} ?></title>
     </head>
     <body>
-        <div class="send-form">
-            <?php if(isset($info)):?>
-                <p><?= $info ?></p>
-            <?php endif;?>
-            <?php if(isset($_SESSION['error'])):?>
-                <p><?= $_SESSION['error']; ?></p>            
-            <?php unset($_SESSION['error']);else:?>                
-                <form action="send.php" method="post">
-                    <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
-                    <input type="hidden" name="room_id" value="<?= $_GET['room_id'] ?>">
-                    <textarea type="text" name="body" value="<?php if(isset($_SESSION['body'])){echo htmlspecialchars($_SESSION['body']);unset($_SESSION['body']);}?>" rows="3"></textarea>
-                    <button type="submit">送信</button>
-                </form>            
-            <?php endif;?>
+        <main class="container">
+            <?php if(!isset($info)):?>
+            <?php foreach($messages as $m): ?>
+                <p><?= $m['sender_id'] ?></p>
+                <p><?= $m['body'] ?></p>
+                <p><?= $m['sent_at'] ?></p>
+            <?php endforeach;endif;?>
+            <div class="send-form">
+                <?php if(isset($info)):?>
+                    <p><?= $info ?></p>
+                <?php endif;?>
+                <?php if(isset($_SESSION['error'])):?>
+                    <p><?= $_SESSION['error']; ?></p>            
+                <?php unset($_SESSION['error']);else:?>                
+                    <form action="send.php" method="post">
+                        <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+                        <input type="hidden" name="room_id" value="<?= $_GET['room_id'] ?>">
+                        <textarea type="text" name="body" value="<?php if(isset($_SESSION['body'])){echo htmlspecialchars($_SESSION['body']);unset($_SESSION['body']);}?>" rows="3"></textarea>
+                        <button type="submit">送信</button>
+                    </form>            
+                <?php endif;?>
+            </div>            
+            <a href="https://tanelog.app">戻る</a>
+        </main>
 
-        </div>
 
     </body>
 </html>
