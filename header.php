@@ -186,6 +186,14 @@ $recentnewsurl = "https://".$_SERVER['HTTP_HOST']."/article/content/".$news['id'
                 </a>
             </li>
             <li>
+                <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/dm/">
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path xmlns="http://www.w3.org/2000/svg" d="M22 2L2 8.66667L11.5833 12.4167M22 2L15.3333 22L11.5833 12.4167M22 2L11.5833 12.4167"/></path>
+                    </svg>
+                    <span>ダイレクトメッセージ</span>
+                </a>
+            </li>
+            <li>
                 <a href="<?= "https://".$_SERVER['HTTP_HOST']; ?>/admin.php">
                     <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2 4 6v6c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V6z"/>

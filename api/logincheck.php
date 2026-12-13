@@ -17,7 +17,9 @@ if(!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
             $stmt->execute([$token]);
             $user = $stmt->fetch(PDO::FETCH_ASSOC);            
         }catch(PDOException $e){
-            header('Location:'.__DIR__.'/../dberror.php');
+            error_log($e->getMessage());
+            header('Location:/../dberror.php');
+            exit;
         }
 
         if(!$user){ // DBにない
@@ -27,14 +29,15 @@ if(!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
             exit;
         }else{
             // DBにある
-            // echo "トークン照会ができました！";
+            require_once __DIR__.'/csrf.php';
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['nickname'] = $user['nickname'];
-            exit;
         }
     }   
 }
+require_once __DIR__.'/csrf.php';
+$_SESSION['csrf'] = makeCSRF(false);
 
 
 ?>

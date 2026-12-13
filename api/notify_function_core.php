@@ -6,7 +6,7 @@ use Minishlink\WebPush\Subscription;
 
 function sendPushNotificationCore(PDO $pdo, array $targetUserIds, string $title, string $body, string $url = '/'): void
 {
-    $logFile = __DIR__ . '/notify_cli.log';
+    $logFile = 'C:/yamatcha_log/tanelog/notify_cli.log';
     $log = fn($msg) => file_put_contents($logFile, '[' . date('Y-m-d H:i:s') . '] ' . $msg . PHP_EOL, FILE_APPEND);
 
     if (empty($targetUserIds)) {

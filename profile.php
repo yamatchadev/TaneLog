@@ -188,6 +188,23 @@ if (isset($_GET['username'])) {
                 background-color: transparent;
                 border: 1px solid var(--border-color);
                 color: var(--text-color);
+
+            }
+            .dm-btn {
+                background-color: var(--button-color);
+                color: white;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 6px;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+                transition: background 0.2s;
+                margin-bottom: 10px;
+            }
+            .dm-btn:hover {
+                background-color: #3f533b;
             }
             .join-date {
                 font-size: 12px;
@@ -260,6 +277,7 @@ if (isset($_GET['username'])) {
                         <button id="follow-btn" class="follow-btn <?= $isFollowing ? 'following' : '' ?>" data-target-id="<?= $user['id'] ?>" data-following="<?= $isFollowing ? '1' : '0' ?>">
                             <?= $isFollowing ? 'フォロー解除' : 'フォローする' ?>
                         </button>
+                        <a href="/dm/create_dm.php?talkuser_id=<?= $user['id']; ?>"><button class="dm-btn">メッセージを送る</button></a>
 
                         <?php else: ?>
                             <a href="update.php"><button class="follow-btn">プロフィールを編集</button></a>

@@ -10,7 +10,7 @@ $user_stmt = $pdo->prepare("SELECT nickname, icon_path, username FROM users WHER
 $user_stmt->execute([$_SESSION['user_id']]);
 $current_user = $user_stmt->fetch(PDO::FETCH_ASSOC);
 if(!$current_user){
-    $_SESSION['error-msg'] = "ユーザー情報が存在しません。";
+    $_SESSION['error'] = "ユーザー情報が存在しません。";
     header('Location: logout.php');
     exit;
     }

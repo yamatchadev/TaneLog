@@ -7,7 +7,6 @@ if(isset($_SESSION['view_contentid'])){
     unset($_SESSION['view_contentid']);
     exit;
 }
-
 unset($_SESSION['parent_id']);
 $page = basename(__FILE__);
 
@@ -21,7 +20,7 @@ $user_stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $user_stmt->execute([$_SESSION['user_id']]);
 $current_user = $user_stmt->fetch(PDO::FETCH_ASSOC);
 if(!$current_user){
-    $_SESSION['error-msg'] = "ユーザー情報が存在しません。";
+    $_SESSION['error'] = "ユーザー情報が存在しません。";
     header('Location: logout.php');
     exit;
 }
@@ -223,7 +222,9 @@ function linkifyContent($rawText) {
 </div>
 <?php require_once 'header.php';?>
 <main class="container">
-    
+    <?php if(isset($_SESSION['error'])):?>
+        <div class="error-msg"><p><?= $_SESSION['error'] ?></p></div>
+    <?php unset($_SESSION['error']);endif;?>
     <p>プッシュ通知のテストのため、通知オンにご協力お願いします。<a href="detail.php?contentid=335468665296368">購読方法</a></p>
     <?php $_SESSION['form_url'] = "timeline.php";?>
     <?php require_once 'postform.php';?>

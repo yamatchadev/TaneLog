@@ -28,8 +28,8 @@ if(isset($_GET['talkuser_id'])){
         try{
             $pdo->beginTransaction();
             $room_id = bin2hex(random_bytes(16));
-            $createdm = $pdo->prepare("INSERT INTO conversations (room_id) VALUE (?)");
-            $createdm ->execute([$room_id]);
+            $createdm = $pdo->prepare("INSERT INTO conversations (room_id, type) VALUE (?, ?)");
+            $createdm ->execute([$room_id,'direct']);
             $room_sql_id = $pdo->lastInsertId(); //conversation_id用
             $joindm = $pdo->prepare("INSERT INTO conversation_members (user_id, conversation_id) VALUE (?, ?), (?, ?)");
             $joindm ->execute([$loginuser_id, $room_sql_id, $talkuser_id, $room_sql_id]);

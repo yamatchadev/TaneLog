@@ -80,6 +80,13 @@ if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
             }
             $stmt = $pdo->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
             $stmt->execute([$_SESSION['user_id']]);
+            // CSRF対策
+            require_once __DIR__.'/api/csrf.php';
+            $csrf = makeCSRF(true);
+            if($csrf !== $_SESSION['csrf']){
+                $error = 'もう一度お試しください。';
+                exit;
+            }
             if(isset($_SESSION['redirect_after_login'])){
 
                 header('Location:'.$_SESSION['redirect_after_login']);
@@ -121,7 +128,13 @@ if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
                 'httponly' => false,
                 'samesite' => 'Lax',
             ]);
-
+            // CSRF対策
+            require_once __DIR__.'/api/csrf.php';
+            $csrf = makeCSRF(true);
+            if($csrf !== $_SESSION['csrf']){
+                $error = 'もう一度お試しください。';
+                exit;
+            }
             if(isset($_SESSION['redirect_after_login'])){
                 header('Location:'.$_SESSION['redirect_after_login']);
                 exit;

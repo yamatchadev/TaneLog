@@ -13,13 +13,18 @@ function sendPushNotification(PDO $pdo, array $targetUserIds, string $title, str
     ], JSON_UNESCAPED_UNICODE);
 
     // JSONを一時ファイルに書き出す(クォートのエスケープ問題を回避するため)
-    $tmpFile = __DIR__ . '/tmp_notify_' . uniqid() . '.json';
-    file_put_contents($tmpFile, $payload);
+    $tmpdir = sys_get_temp_dir();
+    $temp = tempnam($tmpdir,'ntf');
+    if(!$temp){
+        error_log('一時ファイルエラー');
+        return;
+    }
+    file_put_contents($temp, $payload);
 
     $phpPath = 'C:\\xampp\\php\\php.exe';
     $scriptPath = __DIR__ . '\\send_notification_cli.php';
 
-    $cmd = 'start /B "" ' . escapeshellarg($phpPath) . ' ' . escapeshellarg($scriptPath) . ' ' . escapeshellarg($tmpFile);
+    $cmd = 'start /B "" ' . escapeshellarg($phpPath) . ' ' . escapeshellarg($scriptPath) . ' ' . escapeshellarg($temp);
 
     pclose(popen($cmd, 'r'));
 }
