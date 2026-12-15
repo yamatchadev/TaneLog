@@ -15,7 +15,7 @@ if(isset($_SESSION['error'])){
         問題が発生したファイル: {$_SESSION['caller']}
         EOT;
     try{
-        sendGmail($devemail, $subject, $body);
+        sendMail($devemail, $subject, $body);
         unset($_SESSION['error']);  
     } catch (\Throwable $e) {
         error_log('Gmail送信失敗: ' . $e->getMessage());

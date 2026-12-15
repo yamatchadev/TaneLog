@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 username: {$username}
                 email: {$email}
             EOT;
-            sendGmail('noteusforschool@gmail.com','【TaneLog】新しい仲間が増えました！',$body);
+            sendMail('noteusforschool@gmail.com','【TaneLog】新しい仲間が増えました！',$body);
             exit;
         }else{
             $error = "既に登録されているメールアドレスです。";

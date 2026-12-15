@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         EOT;
 
-        sendGmail(
+        sendMail(
             "noteusforschool@gmail.com", $subject, $body
         );
     }

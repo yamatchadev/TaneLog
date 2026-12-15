@@ -1,4 +1,5 @@
 <?php
+
 require 'vendor/autoload.php';
 
 function sendGmail(string $to, string $subject, string $body, bool $isHtml = false): void
@@ -38,4 +39,26 @@ function sendGmail(string $to, string $subject, string $body, bool $isHtml = fal
 
     $service->users_messages->send('me', $gmailMessage);
     $mailresult = "true";
+}
+
+function sendMail(string $to, string $subject, string $body, bool $isHtml = false): bool{
+    require_once 'C:/yamatcha_env/secret.php';
+    
+    try{
+        $resend = Resend::client(RESEND_API_KEY);
+        $result = $resend->emails->send([
+            'from' => 'TaneLog <noreply@tanelog.app>',
+            'to' => [$to],
+            'subject' => $subject,
+            $isHtml ? 'html' : 'text' => $body,
+        ]);
+        if(isset($result->id)){
+            return true;
+        }else{
+            return false;
+        }
+    }catch(\Throwable $e) {
+        error_log($e->getMessage());
+        return false;
+    }
 }

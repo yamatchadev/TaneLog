@@ -56,18 +56,17 @@ if(is_null($error)){
             <?php endforeach;endif;?>
             <div class="send-form">
                 <?php if(isset($info)):?>
-                    <p><?= $info ?></p>
+                    <p class="info-msg"><?= $info ?></p>
                 <?php endif;?>
                 <?php if(isset($_SESSION['error'])):?>
-                    <p><?= $_SESSION['error']; ?></p>            
-                <?php unset($_SESSION['error']);else:?>                
+                    <p class="error-msg"><?= $_SESSION['error']; ?></p>            
+                <?php unset($_SESSION['error']);endif;?>                
                     <form action="send.php" method="post">
                         <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                         <input type="hidden" name="room_id" value="<?= $_GET['room_id'] ?>">
                         <textarea type="text" name="body" value="<?php if(isset($_SESSION['body'])){echo htmlspecialchars($_SESSION['body']);unset($_SESSION['body']);}?>" rows="3"></textarea>
                         <button type="submit">送信</button>
-                    </form>            
-                <?php endif;?>
+                    </form>
             </div>            
             <a href="https://tanelog.app">戻る</a>
         </main>

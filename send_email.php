@@ -29,7 +29,7 @@ if(isset($_POST['email'])){
                 認証コードは他人に絶対に教えないでください。あなたのメールアドレスを使って第三者がこのサービス（TaneLog）に登録できてしまいます。
                 EOT;
 
-            sendGmail($email, $subject, $body);
+            sendMail($email, $subject, $body);
             $_SESSION['token'] = $token;
             header("Location: verify_email.php");   
             exit;
