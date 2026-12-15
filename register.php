@@ -18,8 +18,8 @@ if(isset($_SESSION['register_token']) && isset($_SESSION['email'])){
     exit;
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nickname = trim($_POST['nickname']);
-    $username = trim($_POST['username']);
+    $nickname = mb_trim($_POST['nickname']);
+    $username = mb_trim($_POST['username']);
     $pass = $_POST['pass'];
     $pass_con = $_POST['pass_con'];
 

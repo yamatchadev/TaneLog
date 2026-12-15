@@ -43,12 +43,10 @@ if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
             exit;      
         }else{
             $error = "DBへのトークン登録に失敗しました。";
-            $debug = "DBのUPDATE操作に失敗しました。";
         }
 
     }elseif($_SERVER['REQUEST_METHOD'] === 'POST'){
 
-        $debug = "クッキー上のトークンがデータベースにありません。";
         $email = $_POST['email'];
         $pass = $_POST['pass'];
 
@@ -56,6 +54,11 @@ if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
         $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
+        // SNSログイン（パスワードがNULLの時はエラー）
+        if ($user && is_null($user['password'])){
+            $error = 'メールアドレスまたはパスワードが違います。';
+            exit;    
+        }
         // ユーザーが存在して、パスワードが一致するか確認
         if ($user && password_verify($pass, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
@@ -97,7 +100,6 @@ if(isset($_SESSION['user_id']) && $_SESSION['user_id'] !== 1) {
             }
     } else {
         $error = 'メールアドレスまたはパスワードが違います。';
-        $debug = "DBと照合した結果、入力されたメアドとパスワードの組み合わせが見つかりませんでした。";
     }        
 }else{
     $debug = "クッキー上のトークンがデータベースにありません。";
