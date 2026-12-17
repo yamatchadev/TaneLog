@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db.php';
 // ゲストは認めない
 if(session_status() === PHP_SESSION_NONE){
     session_start();
@@ -10,7 +11,7 @@ if(!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
         header('Location: /login.php');
         exit;
     }else{
-        require_once __DIR__ . '/../db.php';
+        
         $token = hash('sha256',$_COOKIE['remember_token']);
         try{
             $stmt = $pdo->prepare("SELECT * FROM users WHERE remember_token = ?");
@@ -38,6 +39,10 @@ if(!isset($_SESSION['user_id']) || $_SESSION['user_id'] === 1) {
 }
 require_once __DIR__.'/csrf.php';
 $_SESSION['csrf'] = makeCSRF(false);
-
+$stmt = $pdo->prepare("SELECT username,nickname FROM users WHERE id = ?");
+$stmt->execute([$_SESSION['user_id']]);
+$user = $stmt->fetch();
+$_SESSION['username'] = $user['username'];
+$_SESSION['nickname'] = $user['nickname']; 
 
 ?>
