@@ -4,8 +4,7 @@ if(!isset($_GET['contentid'])){
     header('Location: timeline.php');
     exit;
 }
-$info = $_SESSION['info'];
-unset($_SESSION['info']);
+
 //未ログインでもいけるように
 require_once 'api/header_logincheck.php'; // header.phpですでにrequireしてる
 require_once 'db.php';
@@ -15,6 +14,8 @@ $deleteable = "false";
 $deleteclass = "hidden"; 
 $replies = [];
 $show_reply = false;
+$info = $_SESSION['info'];
+unset($_SESSION['info']);
 $_SESSION['view_contentid'] = htmlspecialchars($_GET['contentid']);
 if (isset($_SESSION['deleted']) && $_SESSION['deleted'] === true){
     $url = "https://".$_SERVER['HTTP_HOST']."/timeline.php";
