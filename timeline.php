@@ -225,6 +225,9 @@ function linkifyContent($rawText) {
     <?php if(isset($_SESSION['error'])):?>
         <div class="error-msg"><p><?= $_SESSION['error'] ?></p></div>
     <?php unset($_SESSION['error']);endif;?>
+    <?php if(isset($_SESSION['info'])):?>
+        <div class="info-msg"><p><?= $_SESSION['info'] ?></p></div>
+    <?php unset($_SESSION['info']);endif;?>
     <p>プッシュ通知のテストのため、通知オンにご協力お願いします。<a href="detail.php?contentid=335468665296368">購読方法</a></p>
     <?php $_SESSION['form_url'] = "timeline.php";?>
     <?php require_once 'postform.php';?>

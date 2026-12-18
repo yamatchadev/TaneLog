@@ -180,6 +180,7 @@ if(isRichTextEmpty($content_clean)){
                 }catch(PDOException $e){
                     error_log('Push notification failed:'.$e->getMessage());
                 }
+                $_SESSION['info'] = '投稿しました。';
                 echo json_encode(['ok' => true, 'post_id' => $new_post_id, 'contentid' => $content_id]);
             }
 
