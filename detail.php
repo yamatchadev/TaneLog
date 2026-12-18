@@ -4,6 +4,8 @@ if(!isset($_GET['contentid'])){
     header('Location: timeline.php');
     exit;
 }
+$info = $_SESSION['info'];
+unset($_SESSION['info']);
 //未ログインでもいけるように
 require_once 'api/header_logincheck.php'; // header.phpですでにrequireしてる
 require_once 'db.php';
