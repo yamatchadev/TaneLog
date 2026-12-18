@@ -14,8 +14,11 @@ $deleteable = "false";
 $deleteclass = "hidden"; 
 $replies = [];
 $show_reply = false;
-$info = $_SESSION['info'];
-unset($_SESSION['info']);
+if(isset($_SESSION['info'])){
+    $info = $_SESSION['info'];
+    unset($_SESSION['info']);
+}
+
 $_SESSION['view_contentid'] = htmlspecialchars($_GET['contentid']);
 if (isset($_SESSION['deleted']) && $_SESSION['deleted'] === true){
     $url = "https://".$_SERVER['HTTP_HOST']."/timeline.php";
