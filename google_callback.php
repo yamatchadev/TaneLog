@@ -5,7 +5,7 @@ function headertologin(){
     header('Location: login.php');
     exit;
 }
-function loginsuruyo(PDO $pdo, $userId){
+function loginsuruyo(PDO $pdo, string $userId){
     session_regenerate_id();
     $_SESSION['user_id'] = $userId;
     $stmt = $pdo->prepare("SELECT username,nickname FROM users WHERE id = ?");

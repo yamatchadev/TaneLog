@@ -147,87 +147,91 @@ tinymce.init({
             <a href="<?= "profile.php?username=".$current_user['username']; ?>">
                 <img src="<?= $current_icon_src ?>" alt="マイアイコン" class="form-user-icon">
             </a>
-        <button type="submit"><?php if(isset($_SESSION['parent_id'])){echo "返信";}else{echo "投稿";} ?></button>
+        <button type="submit" id="submit-btn"><?php if(isset($_SESSION['parent_id'])){echo "返信";}else{echo "投稿";} ?></button>
         <script>
+            const submitbtn = document.getElementById('submit-btn');
+
+
             document.getElementById('attachments').addEventListener('change', function () {
-    const count = this.files.length;
-    document.getElementById('attach-count').textContent = count > 0 ? count + '件選択中' : '';
-});
+            const count = this.files.length;
+            document.getElementById('attach-count').textContent = count > 0 ? count + '件選択中' : '';
+            });
 
-const CHUNK_SIZE = 50 * 1024 * 1024; // 50MB
+            const CHUNK_SIZE = 50 * 1024 * 1024; // 50MB
 
-document.querySelector('form').addEventListener('submit', async function (e) {
-    e.preventDefault();
+            document.querySelector('form').addEventListener('submit', async function (e) {
+                e.preventDefault();
 
-    const content = document.querySelector('textarea[name="content"]').value.trim();
-    const files = document.getElementById('attachments').files;
+                const content = document.querySelector('textarea[name="content"]').value.trim();
+                const files = document.getElementById('attachments').files;
 
-    if (content === '' && files.length === 0) return;
+                if (content === '' && files.length === 0) return;
 
-    // 投稿テキストを先にPOSTしてpost_idを取得
-    const formData = new FormData();
-    formData.append('content', content);
+                // 投稿テキストを先にPOSTしてpost_idを取得
+                const formData = new FormData();
+                formData.append('content', content);
 
-const postRes = await fetch('api/post.php', { method: 'POST', body: formData });
-const postJson = await postRes.json();
+                const postRes = await fetch('api/post.php', { method: 'POST', body: formData });
+                const postJson = await postRes.json();
 
-console.log('post.phpのレスポンス:', postJson); // ← 追加
+                console.log('post.phpのレスポンス:', postJson); // ← 追加
 
-if (!postJson.ok) {
-    alert('投稿に失敗しました。もう一度お試しください。');
-    return;
-}
-
-const post_id = postJson.post_id;
-console.log('取得したpost_id:', post_id); // ← 追加
-    // ファイルがあればチャンクアップロード
-    if (files.length > 0) {
-        const progressArea = document.getElementById('progress-area');
-        progressArea.innerHTML = '';
-
-        for (const file of files) {
-            const upload_id = crypto.randomUUID().replace(/-/g, '');
-            const total_chunks = Math.ceil(file.size / CHUNK_SIZE);
-
-            // 進捗バーを追加
-            const wrapper = document.createElement('div');
-            wrapper.innerHTML = `
-                <span>${file.name}</span>
-                <progress value="0" max="${total_chunks}"></progress>
-                <span class="progress-label">0 / ${total_chunks}</span>
-            `;
-            progressArea.appendChild(wrapper);
-            const bar   = wrapper.querySelector('progress');
-            const label = wrapper.querySelector('.progress-label');
-
-            for (let i = 0; i < total_chunks; i++) {
-                const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-
-                const cd = new FormData();
-                cd.append('upload_id',     upload_id);
-                cd.append('chunk_index',   i);
-                cd.append('total_chunks',  total_chunks);
-                cd.append('original_name', file.name);
-                cd.append('post_id',       post_id);
-                cd.append('chunk',         chunk);
-
-                const res  = await fetch('upload_chunk.php', { method: 'POST', body: cd });
-                const json = await res.json();
-
-                if (!json.ok) {
-                    alert(`${file.name} のアップロードに失敗しました`);
-                    break;
+                if (!postJson.ok) {
+                    alert('投稿に失敗しました。もう一度お試しください。');
+                    return;
                 }
 
-                bar.value = i + 1;
-                label.textContent = `${i + 1} / ${total_chunks}`;
-            }
-        }
-    }
+                const post_id = postJson.post_id;
+                console.log('取得したpost_id:', post_id); // ← 追加
+                // ファイルがあればチャンクアップロード
+                if (files.length > 0) {
+                    const progressArea = document.getElementById('progress-area');
+                    progressArea.innerHTML = '';
 
-    const contentid = postJson.contentid;
-    window.location.href = 'timeline.php#'+contentid;
-});
+                    for (const file of files) {
+                        const upload_id = crypto.randomUUID().replace(/-/g, '');
+                        const total_chunks = Math.ceil(file.size / CHUNK_SIZE);
+
+                        // 進捗バーを追加
+                        const wrapper = document.createElement('div');
+                        wrapper.innerHTML = `
+                                <span>${file.name}</span>
+                                <progress value="0" max="${total_chunks}"></progress>
+                                <span class="progress-label">0 / ${total_chunks}</span>
+                            `;
+                            progressArea.appendChild(wrapper);
+                            const bar   = wrapper.querySelector('progress');
+                            const label = wrapper.querySelector('.progress-label');
+
+                            for (let i = 0; i < total_chunks; i++) {
+                                const chunk = file.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+
+                                const cd = new FormData();
+                                cd.append('upload_id',     upload_id);
+                                cd.append('chunk_index',   i);
+                                cd.append('total_chunks',  total_chunks);
+                                cd.append('original_name', file.name);
+                                cd.append('post_id',       post_id);
+                                cd.append('chunk',         chunk);
+
+                                const res  = await fetch('upload_chunk.php', { method: 'POST', body: cd });
+                                const json = await res.json();
+
+                                if (!json.ok) {
+                                    alert(`${file.name} のアップロードに失敗しました`);
+                                    break;
+                                }
+
+                                bar.value = i + 1;
+                                label.textContent = `${i + 1} / ${total_chunks}`;
+                            }
+                        }
+                    }
+
+                    const contentid = postJson.contentid;
+                    window.location.href = 'detail.php?contentid='+contentid;
+                    
+                });
         </script>
         </div>
     </form>
